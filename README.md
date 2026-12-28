@@ -1,0 +1,61 @@
+# Rulebook
+
+Regeln für alle Projekte, die mit Claude Code entstehen. Ausführlich im Repo, sparsam im Gebrauch: Claude lädt nur, was die Aufgabe gerade braucht.
+
+**Oberste Regel:** Qualität geht vor Kosten. Gespart wird nur, wo das Ergebnis gleich gut bleibt.
+
+## Installieren
+
+In Claude Code, einmal pro Rechner:
+
+```
+/plugin marketplace add dtghgthf/rulebook
+/plugin install rulebook@dtghgthf
+```
+
+Danach gilt der Kern in jeder neuen Sitzung. Zum Ausprobieren ohne Installation: `claude --plugin-dir /pfad/zu/rulebook`.
+
+## Aufbau
+
+| Teil | Wann geladen | Umfang |
+|---|---|---|
+| `core/core.md` | immer, zu Beginn jeder Sitzung | höchstens 50 Zeilen |
+| `skills/<kapitel>/SKILL.md` | wenn die Aufgabe zum Kapitel passt | höchstens 150 Zeilen |
+| `skills/<kapitel>/references/*.md` | wenn das Kapitel darauf verweist und das Thema passt | höchstens 300 Zeilen |
+| `scripts/check.mjs` | läuft nach jeder Dateiänderung, Claude sieht nur Funde | kostet sonst keine Tokens |
+| `registry/` | nie, nur für Pflege und Prüfung | Quellen und Stand jeder Regel |
+
+## Kapitel
+
+| Kapitel | Stand |
+|---|---|
+| Security | da, Wirkung noch nicht gemessen |
+| Anti-Slop (Texte, Design, Code, Bedienung) | geplant |
+| Web | geplant |
+| Supabase | geplant |
+| Code Efficiency, auch Tokens in eigenen KI-Funktionen | geplant |
+| Android mit Material 3 Expressive | geplant |
+| iOS mit den Human Interface Guidelines | geplant |
+
+## Prüfen
+
+```bash
+node scripts/check.mjs src            # ein Projekt nach typischen Sicherheitsfehlern durchsuchen
+node scripts/lint.mjs                 # Umfang, Format und Quellen der Regeln
+node --test 'tests/*.test.mjs'        # Tests des Checkers
+claude plugin eval .                  # Wirkung messen: dieselbe Aufgabe mit und ohne Regeln
+```
+
+`claude plugin eval .` verbraucht dein Kontingent: 6 Aufgaben, je dreimal mit und dreimal ohne Regeln, also 36 Läufe und dazu kurze Bewertungen. Günstiger zum Reinschauen: `claude plugin eval . --case invoice-route --runs 1`.
+
+Der Checker findet Muster, keine Denkfehler. Ein Lauf ohne Funde heißt nicht, dass der Code sicher ist.
+
+## Ausnahmen
+
+Eine Regel bewusst brechen geht mit Begründung, in derselben Zeile oder der darüber:
+
+```ts
+eval(code) // rulebook-ignore SEC-INPUT-08: eigenes Build-Skript, keine fremden Daten
+```
+
+Neue Regeln schreiben: [docs/regeln-schreiben.md](docs/regeln-schreiben.md)

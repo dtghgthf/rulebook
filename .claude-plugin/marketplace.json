@@ -1,0 +1,14 @@
+{
+  "name": "dtghgthf",
+  "description": "Engineering rules by dtghgthf, usable in every project.",
+  "owner": {
+    "name": "dtghgthf"
+  },
+  "plugins": [
+    {
+      "name": "rulebook",
+      "source": "./",
+      "description": "Shared engineering rules: small core, chapters on demand, automatic checks."
+    }
+  ]
+}
