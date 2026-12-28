@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mit und ohne Regeln</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --ground: light-dark(#f3f4f4, #17191a);
+    --sheet: light-dark(#fff, #202324);
+    --line: light-dark(#d3d7d8, #3a3f41);
+    --ink: light-dark(#1b1f20, #e8eaea);
+    --quiet: light-dark(#596063, #a3abad);
+    --mark: light-dark(#0b5f6b, #7fd0dc);
+    --yes: light-dark(#1a6b3c, #7ccf9b);
+    --no: light-dark(#a8321f, #f39a88);
+  }
+  * { box-sizing: border-box }
+  body { margin: 0; background: var(--ground); color: var(--ink); font: 1rem/1.5 system-ui, sans-serif }
+  h1, h2, h3, p { margin: 0 }
+  h1 { font-size: 1.375rem; line-height: 1.25 }
+  h2 { font-size: 1.625rem; line-height: 1.2; text-wrap: balance }
+  h3 { font-size: 1rem }
+  button, select { font: inherit; color: inherit }
+  :focus-visible { outline: 2px solid var(--mark); outline-offset: 2px }
+  .quiet { color: var(--quiet) }
+  .top { padding: 1.25rem 1.5rem 1rem }
+  .top p { margin-top: .25rem }
+  .frame { display: grid; grid-template-columns: 17rem minmax(0, 1fr); gap: 2rem; padding: 0 1.5rem 3rem }
+  nav ul { list-style: none; margin: 0; padding: 0; position: sticky; top: 1rem }
+  nav button { width: 100%; text-align: left; padding: .5rem .75rem; border: 0; border-radius: 6px; background: none; cursor: pointer; line-height: 1.3 }
+  nav button:hover { background: var(--sheet) }
+  nav button[aria-current] { background: var(--sheet); box-shadow: inset 0 0 0 1px var(--line); font-weight: 600 }
+  nav small { display: block; font-size: .875rem; font-weight: 400; color: var(--quiet); font-variant-numeric: tabular-nums }
+  nav select { display: none; width: 100%; min-height: 2.75rem; padding: 0 .75rem; border: 1px solid var(--line); border-radius: 6px; background: var(--sheet) }
+  details { margin-top: .75rem }
+  summary { cursor: pointer; color: var(--mark); width: fit-content }
+  .prompt { margin-top: .5rem; max-width: 70ch; white-space: pre-wrap; overflow-wrap: anywhere }
+  .tools { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin: 1.5rem 0 .75rem }
+  .choice { display: flex; gap: .25rem }
+  .choice button { min-height: 2.25rem; padding: 0 .75rem; border: 1px solid var(--line); border-radius: 6px; background: none; cursor: pointer }
+  .choice button[aria-pressed=true] { background: var(--ink); color: var(--ground); border-color: var(--ink) }
+  .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem }
+  .side header { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem; margin-bottom: .5rem }
+  .side header button { border: 0; background: none; padding: .25rem 0; color: var(--mark); cursor: pointer }
+  .view { height: min(72vh, 52rem); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; background: #fff; position: relative }
+  .view iframe { border: 0; transform-origin: 0 0; position: absolute; inset: 0 auto auto 0 }
+  .answer { height: auto; max-height: min(72vh, 52rem); overflow: auto; padding: 1rem 1.25rem; background: var(--sheet) }
+  .answer p { white-space: pre-wrap; overflow-wrap: anywhere; max-width: 70ch }
+  .answer pre { margin: .75rem 0; font: .8125rem/1.5 ui-monospace, monospace; white-space: pre-wrap; overflow-wrap: anywhere }
+  .note { margin-top: .75rem; white-space: pre-wrap; max-width: 70ch }
+  table { width: 100%; max-width: 48rem; border-collapse: collapse; margin-top: .75rem }
+  caption { text-align: left; font-weight: 600; margin-top: 2rem }
+  th, td { padding: .5rem .75rem .5rem 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; font-weight: 400 }
+  thead th { color: var(--quiet); font-size: .875rem }
+  td { width: 7.5rem; white-space: nowrap }
+  tr.differs th { font-weight: 600 }
+  .yes { color: var(--yes) } .no { color: var(--no) }
+  dialog { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: var(--ground); color: var(--ink) }
+  dialog[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) }
+  dialog header { display: flex; justify-content: space-between; align-items: center; padding: .5rem 1rem }
+  dialog header button { min-height: 2.75rem; padding: 0 1rem; border: 1px solid var(--line); border-radius: 6px; background: none; cursor: pointer }
+  dialog .view { height: auto; border-width: 1px 0 0; border-radius: 0 }
+  dialog .answer { max-height: none }
+  dialog iframe { width: 100%; height: 100% }
+  @media (max-width: 52rem) {
+    .top { padding: 1rem }
+    .frame { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; padding: 0 1rem 2rem }
+    nav ul { display: none } nav select { display: block }
+    .pair { gap: .5rem }
+    .pair.text { grid-template-columns: minmax(0, 1fr); gap: 1.5rem }
+    .pair:not(.text) .view { height: 60vh }
+    .side header { flex-wrap: wrap }
+    td { width: 5.75rem; padding-right: 0 }
+  }
+</style>
+</head>
+<body>
+<div class="top"><h1>Mit und ohne Regeln</h1><p id="sum"></p><p class="quiet" id="meta"></p></div>
+<div class="frame">
+  <nav aria-label="Aufgaben"><ul id="list"></ul><select id="pick" aria-label="Aufgabe"></select></nav>
+  <main id="main"></main>
+</div>
+<dialog id="big" aria-labelledby="bigTitle"><header><h2 id="bigTitle"></h2><button autofocus>Schließen</button></header><div class="view"></div></dialog>
+<script>
+const data = "DATA"
+const $ = (s, root = document) => root.querySelector(s)
+const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids.filter((k) => k != null)); return n }
+const percent = (v) => (v == null ? '–' : `${Math.round(v * 100)} %`)
+const SIDES = [['with', 'Mit Regeln'], ['without', 'Ohne Regeln']]
+const state = { at: 0, run: 0, width: innerWidth < 832 ? 390 : 1280, show: 'page' }
+
+/** Splits an answer into text and code blocks. A missing closing fence means the answer was cut off. */
+function parts(answer) {
+  const out = []
+  let last = 0
+  for (const m of answer.matchAll(/^```([\w-]*)[^\n]*\n([\s\S]*?)(?:^```[ \t]*$|$(?![\s\S]))/gm)) {
+    if (answer.slice(last, m.index).trim()) out.push({ text: answer.slice(last, m.index).trim() })
+    out.push({ code: m[2], lang: m[1] })
+    last = m.index + m[0].length
+  }
+  if (answer.slice(last).trim()) out.push({ text: answer.slice(last).trim() })
+  return out
+}
+const htmlOf = (answer) => parts(answer ?? '').find((p) => p.code && (p.lang === 'html' || /^\s*<!doctype html/i.test(p.code)) && /<body|<!doctype/i.test(p.code))?.code
+
+function frame(html, title) {
+  const f = el('iframe', { title, srcdoc: html })
+  f.setAttribute('sandbox', 'allow-scripts')
+  return f
+}
+function answerView(run) {
+  const box = el('div', { className: 'view answer', tabIndex: 0 })
+  if (!run) box.append(el('p', { textContent: 'Diese Seite wurde nicht ausgeführt.' }))
+  else if (!run.answer) box.append(el('p', { textContent: run.error ? `Abgebrochen: ${run.error}` : 'Die Antwort wurde in diesem Lauf nicht gespeichert.' }))
+  else for (const p of parts(run.answer)) box.append(p.code ? el('pre', { textContent: p.code }) : el('p', { textContent: p.text }))
+  return box
+}
+const sizes = new ResizeObserver((entries) => entries.forEach(({ target, contentRect: r }) => {
+  const f = $('iframe', target), scale = r.width / state.width
+  if (f) Object.assign(f.style, { width: `${state.width}px`, height: `${r.height / scale}px`, transform: `scale(${scale})` })
+}))
+
+function choice(label, options, current, set) {
+  const box = el('div', { className: 'choice' })
+  box.setAttribute('role', 'group'); box.setAttribute('aria-label', label)
+  for (const [value, text] of options) {
+    const b = el('button', { textContent: text, onclick: () => { set(value); draw(); $(`[data-v="${label}${value}"]`)?.focus() } })
+    b.dataset.v = label + value
+    b.setAttribute('aria-pressed', value === current)
+    box.append(b)
+  }
+  return box
+}
+function enlarge(title, run, html) {
+  const d = $('#big')
+  $('#bigTitle').textContent = title
+  $('.view', d).replaceWith(html ? el('div', { className: 'view' }, frame(html, title)) : answerView(run))
+  d.showModal()
+}
+$('#big button').onclick = () => $('#big').close()
+
+function verdict(g) {
+  if (!g) return el('td', { className: 'quiet', textContent: 'entfällt' })
+  return el('td', { className: g.passed ? 'yes' : 'no', textContent: g.passed ? '✓ erfüllt' : '✗ verfehlt', title: g.why })
+}
+function draw() {
+  sizes.disconnect()
+  const c = data.cases[state.at]
+  const count = Math.max(c.with.length, c.without.length)
+  state.run = Math.min(state.run, count - 1)
+  const runs = Object.fromEntries(SIDES.map(([k]) => [k, c[k][state.run]]))
+  const pages = Object.fromEntries(SIDES.map(([k]) => [k, htmlOf(runs[k]?.answer)]))
+  const hasPages = Boolean(pages.with || pages.without), asPage = hasPages && state.show === 'page'
+
+  const pair = el('div', { className: asPage ? 'pair' : 'pair text' })
+  for (const [key, title] of SIDES) {
+    const html = asPage && pages[key]
+    const view = html ? el('div', { className: 'view' }, frame(html, `${c.title}, ${title}`)) : answerView(runs[key])
+    pair.append(el('section', { className: 'side' },
+      el('header', {}, el('h3', { textContent: title }), el('button', { textContent: 'Groß ansehen', ariaLabel: `${title} groß ansehen`, onclick: () => enlarge(title, runs[key], html) })),
+      view,
+      html ? el('details', {}, el('summary', { textContent: 'Was Claude dazu schrieb' }), el('p', { className: 'note', textContent: parts(runs[key].answer).filter((p) => p.text).map((p) => p.text).join('\n\n') })) : null))
+    if (html) sizes.observe(view)
+  }
+
+  const tools = el('div', { className: 'tools' },
+    hasPages ? choice('Ansicht', [['page', 'Webseite'], ['answer', 'Code und Text']], state.show, (v) => (state.show = v)) : null,
+    asPage ? choice('Breite', [[1280, 'Computer'], [390, 'Handy']], state.width, (v) => (state.width = v)) : null,
+    count > 1 ? choice('Lauf', Array.from({ length: count }, (_, i) => [i, `Lauf ${i + 1}`]), state.run, (v) => (state.run = v)) : null)
+
+  const rows = c.criteria.map((k) => ({ ...k, a: runs.with?.graders[k.name], b: runs.without?.graders[k.name] }))
+    .map((r) => ({ ...r, differs: Boolean(r.a && r.b && r.a.passed !== r.b.passed) }))
+    .sort((x, y) => y.differs - x.differs)
+  const table = el('table', {}, el('caption', { textContent: 'Was geprüft wurde' }),
+    el('thead', {}, el('tr', {}, ...['Kriterium', 'Mit', 'Ohne'].map((t) => el('th', { scope: 'col', textContent: t })))),
+    el('tbody', {}, ...rows.map((r) => el('tr', { className: r.differs ? 'differs' : '' }, el('th', { scope: 'row', textContent: r.title, title: r.rule }), verdict(r.a), verdict(r.b)))))
+
+  $('#main').replaceChildren(el('h2', { textContent: c.title }),
+    el('details', {}, el('summary', { textContent: 'Aufgabe lesen' }), el('p', { className: 'prompt', textContent: c.prompt })),
+    tools, pair, table)
+  document.querySelectorAll('#list button').forEach((b, i) => (i === state.at ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current')))
+  $('#pick').value = state.at
+}
+const go = (i) => { state.at = i; state.run = 0; draw(); scrollTo(0, 0) }
+data.cases.forEach((c, i) => {
+  const line = `${percent(c.score)} mit, ${percent(c.scoreWithout)} ohne`
+  $('#list').append(el('li', {}, el('button', { onclick: () => go(i) }, c.title, el('small', { textContent: line }))))
+  $('#pick').append(el('option', { value: i, textContent: `${c.title} (${line})` }))
+})
+$('#pick').onchange = (e) => go(Number(e.target.value))
+
+const both = data.cases.filter((c) => c.scoreWithout != null)
+const n = (f) => both.filter(f).length
+$('#sum').textContent = `Mit Regeln besser bei ${n((c) => c.score > c.scoreWithout)}, gleich bei ${n((c) => c.score === c.scoreWithout)}, schlechter bei ${n((c) => c.score < c.scoreWithout)} von ${both.length} ${both.length === 1 ? 'Aufgabe' : 'Aufgaben'}.${data.partial ? ' Der Lauf wurde nicht zu Ende geführt.' : ''}`
+$('#meta').textContent = `Rulebook ${data.version}, Claude Code ${data.claude}, ${new Date(data.startedAt).toLocaleString('de-DE', { dateStyle: 'medium', timeStyle: 'short' })}`
+draw()
+</script>
+</body>
+</html>

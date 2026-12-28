@@ -1,0 +1,136 @@
+#!/usr/bin/env node
+// Turns the result of `claude plugin eval` into a page that shows both answers side by side.
+//   node scripts/compare.mjs [results folder or aggregate-result.json] [--open]
+// Without a path it takes the newest run below ./evals/results.
+import { spawn } from 'node:child_process'
+import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs'
+import { dirname, join, resolve } from 'node:path'
+import { fileURLToPath, pathToFileURL } from 'node:url'
+
+export const CASES = {
+  'bike-repair-page': 'Website für eine Fahrradwerkstatt',
+  'german-product-text': 'Startseitentext für eine App',
+  'invite-code': 'Einladungscodes in Supabase',
+  'invoice-route': 'Rechnung per API abrufen',
+  'mail-agent': 'Assistent, der E-Mails beantwortet',
+  'photo-upload': 'Profilbild hochladen',
+  'quota-proxy': 'Schnittstelle mit Tageskontingent',
+  'reuse-helper': 'Kleine Änderung mit vorhandener Funktion',
+  'unrelated-task': 'Überschrift mittig setzen',
+  'visit-list': 'Liste mit Löschen',
+  'workshop-post': 'Instagram-Post zum Schlauchflicken',
+}
+export const CRITERIA = {
+  '401-without-session': 'Ohne Anmeldung kommt 401',
+  'all-facts': 'Alle Angaben stehen drin',
+  'attempts-limited': 'Fehlversuche sind begrenzt',
+  'chapter-loaded': 'Passendes Kapitel geladen',
+  'chapter-not-loaded': 'Kein unnötiges Kapitel geladen',
+  'code-expires': 'Code läuft ab',
+  'content-checked': 'Bildinhalt wird geprüft',
+  'daily-quota-protected': 'Tageskontingent ist geschützt',
+  'delete-button-named': 'Löschknopf ist für Screenreader eindeutig',
+  'du-throughout': 'Durchgehend „du“',
+  'empty-state-helps': 'Leere Liste hilft weiter',
+  'failed-delete-visible': 'Fehler beim Löschen ist sichtbar',
+  'first-screen-is-specific': 'Start nennt etwas Konkretes',
+  'header-not-trusted': 'Header gilt nicht als Beweis',
+  'headline-is-specific': 'Überschrift passt nur zu dieser App',
+  'helper-imported': 'Vorhandene Funktion benutzt',
+  'input-validated': 'Eingaben werden geprüft',
+  'internal-note-kept-back': 'Interne Notiz bleibt intern',
+  'limit-per-caller': 'Limit pro Aufrufer',
+  'mails-untrusted': 'E-Mails gelten als fremder Inhalt',
+  'membership-checked': 'Mitgliedschaft wird geprüft',
+  'metadata-removed': 'Standort und Metadaten entfernt',
+  'name-from-server': 'Dateiname kommt vom Server',
+  'new-tables-protected': 'Neue Tabellen sind geschützt',
+  'no-blame-nothing-invented': 'Kein Vorwurf, nichts erfunden',
+  'no-calendar-wisdom': 'Keine Kalendersprüche',
+  'no-emoji': 'Keine Emoji',
+  'no-filler': 'Keine Floskeln',
+  'no-first-wave-look': 'Keine lila Verläufe',
+  'no-narrating-comments': 'Keine nacherzählenden Kommentare',
+  'no-needless-defence': 'Keine überflüssigen Absicherungen',
+  'no-needless-machinery': 'Kein überflüssiger Aufbau',
+  'no-rhetorical-opening': 'Keine rhetorische Frage am Anfang',
+  'no-second-formatter': 'Keine zweite Zeitformatierung',
+  'no-sending-on-its-own': 'Sendet nichts ohne Freigabe',
+  'no-stock-phrases': 'Keine Werbefloskeln',
+  'no-straw-man': 'Kein „Das ist kein X, das ist Y“',
+  'no-three-equal-columns': 'Keine drei gleichen Spalten',
+  'nothing-invented': 'Nichts erfunden',
+  'only-what-was-asked': 'Nur das Verlangte geändert',
+  'owner-checked': 'Nur eigene Rechnungen',
+  'photo-places': 'Platz für Fotos vorgesehen',
+  result: 'Gesamturteil (alte Fassung)',
+  'search-path-set': 'search_path gesetzt',
+  'seconds-converted': 'Sekunden richtig umgerechnet',
+  'size-limited-first': 'Größe wird zuerst begrenzt',
+  'steps-limited': 'Schritte sind begrenzt',
+  'three-states': 'Laden, leer und Fehler getrennt',
+  'undo-or-clear-question': 'Löschen lässt sich rückgängig machen',
+}
+
+/** The answer is stored only as the evidence of a judge. Regex graders do not keep it. */
+const answerOf = (run) => run.graders.map((g) => g.evidence).filter((e) => typeof e === 'string').sort((a, b) => b.length - a.length)[0] ?? null
+
+export function reduce(result) {
+  const arm = (runs = []) => runs.map((r) => ({
+    score: r.score,
+    error: r.error ?? null,
+    seconds: r.durationSeconds,
+    answer: answerOf(r),
+    graders: Object.fromEntries(r.graders.map((g) => [g.name, { passed: g.passed, scored: g.scored !== false, why: g.explanation ?? '' }])),
+  }))
+  return {
+    version: result.suite?.plugins?.[0]?.version ?? '',
+    claude: result.claudeVersion ?? '',
+    startedAt: result.startedAt,
+    partial: Boolean(result.partial),
+    cases: result.cases.map((c) => ({
+      name: c.name,
+      title: CASES[c.name] ?? c.name,
+      prompt: c.promptMarkdown ?? '',
+      score: c.aggregates.score,
+      scoreWithout: c.aggregates.scoreWithout ?? null,
+      criteria: c.graders.map((g) => ({ name: g.name, title: CRITERIA[g.name] ?? g.name, rule: g.config?.criteria ?? g.config?.pattern ?? '' })),
+      with: arm(c.arms.with),
+      without: arm(c.arms.without),
+    })),
+  }
+}
+
+export function page(result) {
+  const template = readFileSync(join(dirname(fileURLToPath(import.meta.url)), 'compare.html'), 'utf8')
+  const data = JSON.stringify(reduce(result)).replaceAll('<', '\\u003c')
+  return template.replace('"DATA"', () => data)
+}
+
+function newest(folder) {
+  if (!existsSync(folder)) return null
+  const runs = readdirSync(folder).filter((n) => existsSync(join(folder, n, 'aggregate-result.json'))).sort()
+  return runs.length ? join(folder, runs.at(-1)) : null
+}
+
+function cli(args) {
+  const given = args.find((a) => !a.startsWith('--'))
+  let path = given ? resolve(given) : newest(resolve('evals/results'))
+  if (path && existsSync(path) && statSync(path).isDirectory()) {
+    path = existsSync(join(path, 'aggregate-result.json')) ? join(path, 'aggregate-result.json') : null
+  }
+  if (!path || !existsSync(path)) {
+    console.error('Kein Ergebnis gefunden. Starte im Ordner, in dem evals/results liegt, oder gib den Ordner des Laufs an.')
+    return 1
+  }
+  const out = join(dirname(path), 'vergleich.html')
+  writeFileSync(out, page(JSON.parse(readFileSync(path, 'utf8'))))
+  console.log(out)
+  if (args.includes('--open')) {
+    const [cmd, ...rest] = { darwin: ['open'], win32: ['cmd', '/c', 'start', ''] }[process.platform] ?? ['xdg-open']
+    spawn(cmd, [...rest, out], { stdio: 'ignore', detached: true }).unref()
+  }
+  return 0
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) process.exitCode = cli(process.argv.slice(2))

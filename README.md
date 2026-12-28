@@ -45,6 +45,12 @@ claude plugin eval .                  # Wirkung messen: dieselbe Aufgabe mit und
 
 `claude plugin eval .` verbraucht dein Kontingent: 11 Aufgaben, je dreimal mit und dreimal ohne Regeln, also 66 Läufe und dazu kurze Bewertungen. Günstiger zum Reinschauen: `claude plugin eval . --case invoice-route --runs 1`.
 
+Danach beide Antworten nebeneinander ansehen, mit und ohne Regeln:
+
+```bash
+node scripts/compare.mjs --open       # neuester Lauf unter evals/results, legt dort vergleich.html an
+```
+
 Der Checker findet Muster, keine Denkfehler. Ein Lauf ohne Funde heißt nicht, dass der Code sicher ist.
 
 ## Ausnahmen
