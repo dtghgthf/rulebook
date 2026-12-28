@@ -7,6 +7,12 @@
 3. ein schlechtes und ein gutes Beispiel hat,
 4. im Test einen Unterschied macht. Bis dahin steht sie mit `"effect": "untested"` im Register.
 
+Für Anti-Slop gilt zusätzlich:
+
+- Ein Merkmal braucht zwei unabhängige Quellen oder einen eigenen Test. Regeln mit nur einer Quelle sind Kandidaten: Beim nächsten Durchgang belegen oder streichen.
+- Messungen zählen mehr als Meinungen. Mittige Startbereiche, drei Karten und einzelne Modewörter stehen auf vielen Verbotslisten, trennen gute von generischen Seiten aber kaum. Deshalb gibt es dafür kein Verbot.
+- Merkmale veralten mit jedem Modell. `SLOP-DESIGN-05` bei jedem neuen Claude-Modell neu prüfen.
+
 Macht Claude es ohne die Regel genauso gut, fliegt sie raus. Ausnahme Security: Dort darf sie als Prüfpunkt bleiben, wird aber gekürzt.
 
 ## Format

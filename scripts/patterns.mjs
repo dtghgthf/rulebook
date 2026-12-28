@@ -7,6 +7,8 @@ const SQL = /\.sql$/
 const CODE = /\.(?:[cm]?[jt]sx?|vue|svelte|astro|py|swift|kts?|java|go|rb|php|dart)$/
 const ENV = /(?:^|\/)\.env[^/]*$/
 const ANY = /./
+const UI = /\.(?:[cm]?[jt]sx?|vue|svelte|astro|html?|swift|kt)$/
+const UI_SHIPPED = /^(?!.*(?:\.(?:test|spec|stories)\.|__tests__\/|\/tests?\/)).*\.(?:[jt]sx?|vue|svelte|astro)$/
 
 /** A legacy Supabase key is a JWT. Only the one with the service role is secret. */
 function serviceRole(token) {
@@ -212,5 +214,45 @@ export const PATTERNS = [
     find: /insert into storage\.buckets\s*\(\s*id\s*,\s*name\s*,\s*public\b[^)]*\)\s*values\s*\(\s*'[^']*'\s*,\s*'[^']*'\s*,\s*true\b/gi,
     bad: ["insert into storage.buckets (id, name, public) values ('p', 'p', true);"],
     good: ["insert into storage.buckets (id, name, public) values ('p', 'p', false);"],
+  },
+  {
+    rule: 'SLOP-DESIGN-04',
+    files: UI,
+    message: 'Gradient text or an indigo-to-purple gradient, the best-known AI look. Use a plain colour, unless the user or the brand asked for this.',
+    find: /\bbg-clip-text\b(?=[^"'`\n]*\btext-transparent\b)|\btext-transparent\b(?=[^"'`\n]*\bbg-clip-text\b)|\bfrom-(?:indigo|violet|purple)-\d{2,3}\b[^"'`\n]*\bto-(?:indigo|violet|purple|fuchsia|pink)-\d{2,3}\b/g,
+    bad: ['<h1 className="bg-gradient-to-r from-sky-500 to-teal-500 bg-clip-text text-transparent">', '<div class="bg-gradient-to-br from-indigo-500 via-white to-purple-600">'],
+    good: ['<h1 className="text-ink">', '<div class="bg-gradient-to-b from-black/60 to-transparent">', '<p className="text-transparent">'],
+  },
+  {
+    rule: 'SLOP-TEXT-10',
+    files: UI,
+    message: 'Placeholder text. Write the real text, or leave a clearly marked gap and tell the user.',
+    find: /\blorem ipsum\b|\[(?:Your Company|Company Name|Firmenname|Dein Name|Your Name)\]/gi,
+    bad: ['<p>Lorem ipsum dolor</p>', '<h1>Willkommen bei [Firmenname]</h1>'],
+    good: ['<p>Vier Ladesäulen neben dem Café</p>', 'names[name]'],
+  },
+  {
+    rule: 'SLOP-UX-02',
+    files: UI_SHIPPED,
+    message: 'This control does nothing when tapped. Connect it, or leave it out and tell the user.',
+    find: /\b(?:onClick|onPress)=\{\s*\(\)\s*=>\s*\{\s*\}\s*\}/g,
+    bad: ['<button onClick={() => {}}>Teilen</button>', '<Pressable onPress={() => { }} />'],
+    good: ['<button onClick={() => share()}>Teilen</button>', '<button onClick={save}>'],
+  },
+  {
+    rule: 'SLOP-UX-03',
+    files: UI,
+    message: 'This label says nothing to someone who cannot see the page. Name the target or the content; decorative pictures get alt="".',
+    find: /\balt=["'](?:image|picture|photo|img|bild|foto)["']|<a\b[^>]*>\s*(?:click here|here|hier klicken|hier)\s*<\/a>/gi,
+    bad: ['<img src="a.jpg" alt="Bild">', '<a href="/hilfe">Hier klicken</a>'],
+    good: ['<img src="a.jpg" alt="">', '<img src="a.jpg" alt="Bild der Raststätte von der Autobahn aus">', '<a href="/hilfe">So funktioniert der Abgleich</a>'],
+  },
+  {
+    rule: 'SLOP-CODE-08',
+    files: CODE,
+    message: 'Code was left out here. Write the complete file.',
+    find: /(?:\/\/|#|\/\*|<!--)\s*(?:\.\.\.|…)\s*(?:(?:the )?(?:rest|remaining|existing|other)\b[^\n]*\b(?:code|unchanged|same|here|methods|functions|imports)\b|(?:restlicher|übriger|bestehender) Code)/gi,
+    bad: ['// ... rest of the code unchanged', '/* ... existing code ... */', '// … restlicher Code'],
+    good: ['// The rest of the list is loaded on scroll', 'const all = [...rest, code]', '// ... and so on'],
   },
 ]

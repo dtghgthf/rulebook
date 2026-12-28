@@ -30,7 +30,7 @@ Danach gilt der Kern in jeder neuen Sitzung. Zum Ausprobieren ohne Installation:
 | Kapitel | Stand |
 |---|---|
 | Security | da, Wirkung noch nicht gemessen |
-| Anti-Slop (Texte, Design, Code, Bedienung) | geplant |
+| Anti-Slop (Design, Texte, Bedienung, Code) | da, Wirkung noch nicht gemessen |
 | Web | geplant |
 | Supabase | geplant |
 | Code Efficiency, auch Tokens in eigenen KI-Funktionen | geplant |
@@ -40,13 +40,13 @@ Danach gilt der Kern in jeder neuen Sitzung. Zum Ausprobieren ohne Installation:
 ## Prüfen
 
 ```bash
-node scripts/check.mjs src            # ein Projekt nach typischen Sicherheitsfehlern durchsuchen
+node scripts/check.mjs src            # ein Projekt nach typischen Fehlern durchsuchen
 node scripts/lint.mjs                 # Umfang, Format und Quellen der Regeln
 node --test 'tests/*.test.mjs'        # Tests des Checkers
 claude plugin eval .                  # Wirkung messen: dieselbe Aufgabe mit und ohne Regeln
 ```
 
-`claude plugin eval .` verbraucht dein Kontingent: 6 Aufgaben, je dreimal mit und dreimal ohne Regeln, also 36 Läufe und dazu kurze Bewertungen. Günstiger zum Reinschauen: `claude plugin eval . --case invoice-route --runs 1`.
+`claude plugin eval .` verbraucht dein Kontingent: 10 Aufgaben, je dreimal mit und dreimal ohne Regeln, also 60 Läufe und dazu kurze Bewertungen. Günstiger zum Reinschauen: `claude plugin eval . --case invoice-route --runs 1`.
 
 Der Checker findet Muster, keine Denkfehler. Ein Lauf ohne Funde heißt nicht, dass der Code sicher ist.
 

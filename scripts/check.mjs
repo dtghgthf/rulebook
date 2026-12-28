@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Finds typical security mistakes. Patterns only: a clean run does not prove that the code is secure.
+// Finds typical mistakes, mostly security. Patterns only: a clean run does not prove that the code is secure or good.
 //   node scripts/check.mjs <file or folder> ...   for people and CI, exit code 1 on findings
 //   node scripts/check.mjs --hook                 for Claude Code after an edit, exit code 2 shows the findings to Claude
 import { readdirSync, readFileSync, statSync } from 'node:fs'

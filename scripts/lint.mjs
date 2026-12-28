@@ -58,7 +58,7 @@ for (const chapter of readdirSync(join(ROOT, 'skills'))) {
         continue
       }
       note(m[1], `${folder}/${f}`)
-      if (!/Don't/.test(block) || !/(?:\/\/|#|--|<!--) Do\b(?!n't)/.test(block)) problem(`${folder}/${f}`, `${m[1]} needs a Don't and a Do example`)
+      if (!/Don't/.test(block) || !/(?:^|\/\/ |# |-- |<!-- |\/\* )Do\b(?!n't)/m.test(block)) problem(`${folder}/${f}`, `${m[1]} needs a Don't and a Do example`)
     }
   }
 }

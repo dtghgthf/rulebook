@@ -39,3 +39,4 @@ These rules apply to all work in this project. The project's own CLAUDE.md wins 
 Load with the Skill tool when the task touches the topic. Each one points to detail files; open only those you need.
 
 - `rulebook:security`: login, permissions, databases, API routes, user input, uploads, secrets, webhooks, personal data, mobile storage, LLM features.
+- `rulebook:anti-slop`: new or restyled screens, pages and graphics, any text people will read, larger code changes and reviews.
