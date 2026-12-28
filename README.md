@@ -31,11 +31,8 @@ Danach gilt der Kern in jeder neuen Sitzung. Zum Ausprobieren ohne Installation:
 |---|---|
 | Security | da, Wirkung noch nicht gemessen |
 | Anti-Slop (Design, Texte, Bedienung, Code, Bilder, Video und Ton) | da, Wirkung noch nicht gemessen |
-| Web | geplant |
-| Supabase | geplant |
-| Code Efficiency, auch Tokens in eigenen KI-Funktionen | geplant |
-| Android mit Material 3 Expressive | geplant |
-| iOS mit den Human Interface Guidelines | geplant |
+
+Was noch kommt, steht in der [Roadmap](ROADMAP.md).
 
 ## Prüfen
 
