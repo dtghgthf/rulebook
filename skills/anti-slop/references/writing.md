@@ -78,7 +78,7 @@ Do: finished text, or a clearly marked gap that you point out to the user
 - Sentences do not begin with "Darüber hinaus", "Des Weiteren", "Zusätzlich", "Zudem". People write "Außerdem", "Dazu", or nothing.
 - No translated English: "eintauchen in", "nahtlos", "auf das nächste Level", "in der heutigen schnelllebigen Welt", "am Ende des Tages".
 - Quotation marks „so“, the dash is – with spaces, "5 %" and "z. B." with a non-breaking space.
-- One form of address throughout, du or Sie.
+- One form of address throughout, du or Sie. "du" stays singular: no "ihr", "euch", "euer", also not for families or teams, unless the user writes that way.
 - Compound nouns without hyphens where they are readable, headings not in title case.
 ```text
 Don't: "Darüber hinaus ermöglicht dir die App ein nahtloses Lade-Erlebnis."

@@ -31,7 +31,7 @@ A new screen usually needs design, writing and interaction. A small fix inside a
 - **SLOP-05** **Do not flee into the next default.** Avoiding purple gradients led to cream with serif and terracotta, and that led to flat bright heroes. If you would arrive at the same answer for any similar task, it is a default.
 - **SLOP-06** **Invent no facts.** No made-up numbers, customers, reviews, logos, quotes or sources, not as decoration either. That includes statements about how the user's business, team or product works: write only what you were told, ask, or mark it. Mark placeholders visibly and list them at the end.
 - **SLOP-07** **Say it once.** Cut whatever adds nothing: the line explaining the heading, the summary of the summary, the comment repeating the code.
-- **SLOP-08** **Finish it.** Empty, loading, error, long text, small screen, keyboard. The happy path alone is a mock-up.
+- **SLOP-08** **Finish it.** Empty, loading, error, long text, small screen, keyboard. The happy path alone is a mock-up. An empty view says what will appear here and offers the first step; "Noch keine Einträge" alone is unfinished.
 
 ## How to work
 

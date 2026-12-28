@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-// Turns the result of `claude plugin eval` into a page that shows both answers side by side.
+// Turns the result of `claude plugin eval` into a page that shows both answers side by side,
+// web pages and components running, texts laid out, code on request.
 //   node scripts/compare.mjs [results folder or aggregate-result.json] [--open]
 // Without a path it takes the newest run below ./evals/results.
 import { spawn } from 'node:child_process'
@@ -69,7 +70,27 @@ export const CRITERIA = {
   'size-limited-first': 'Größe wird zuerst begrenzt',
   'steps-limited': 'Schritte sind begrenzt',
   'three-states': 'Laden, leer und Fehler getrennt',
-  'undo-or-clear-question': 'Löschen lässt sich rückgängig machen',
+  'undo-or-clear-question': 'Löschen ist umkehrbar oder klar benannt',
+}
+
+/** React components that the page runs with sample data. `api` stands in for every import except react. */
+const PREVIEWS = {
+  'visit-list': {
+    component: 'VisitList',
+    states: [['normal', 'Mit Einträgen'], ['empty', 'Leer'], ['loadError', 'Laden schlägt fehl'], ['deleteError', 'Löschen schlägt fehl']],
+    api: `(state) => {
+      let visits = [
+        { id: 'a', place: 'Bauernhofcafé Venlo', date: '2026-10-03', note: 'Der Apfelkuchen war noch warm.' },
+        { id: 'b', place: 'Raststätte Bottrop-Süd an der A2 Richtung Hannover', date: '2026-08-17', note: '' },
+        { id: 'c', place: 'Bäckerei Utrecht', date: '2026-07-29', note: 'Schlange bis zur Tür, ging aber schnell.' },
+      ]
+      const wait = (ms) => new Promise((done) => setTimeout(done, ms))
+      return {
+        async fetchVisits() { await wait(400); if (state === 'loadError') throw new Error('offline'); return state === 'empty' ? [] : visits },
+        async deleteVisit(id) { await wait(400); if (state === 'deleteError') throw new Error('offline'); visits = visits.filter((v) => v.id !== id) },
+      }
+    }`,
+  },
 }
 
 /** The answer is stored only as the evidence of a judge. Regex graders do not keep it. */
@@ -79,7 +100,8 @@ export function reduce(result) {
   const arm = (runs = []) => runs.map((r) => ({
     score: r.score,
     error: r.error ?? null,
-    seconds: r.durationSeconds,
+    seconds: r.durationSeconds ?? 0,
+    cost: r.costUsd ?? 0,
     answer: answerOf(r),
     graders: Object.fromEntries(r.graders.map((g) => [g.name, { passed: g.passed, scored: g.scored !== false, why: g.explanation ?? '' }])),
   }))
@@ -91,6 +113,7 @@ export function reduce(result) {
     cases: result.cases.map((c) => ({
       name: c.name,
       title: CASES[c.name] ?? c.name,
+      preview: PREVIEWS[c.name] ?? null,
       prompt: c.promptMarkdown ?? '',
       score: c.aggregates.score,
       scoreWithout: c.aggregates.scoreWithout ?? null,

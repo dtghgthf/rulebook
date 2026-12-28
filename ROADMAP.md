@@ -1,6 +1,6 @@
 # Roadmap
 
-Stand: 28.12.2026, Version 0.3.1
+Stand: 28.12.2026, Version 0.4.0
 
 | # | Schritt | Stand |
 |---|---|---|
@@ -15,6 +15,16 @@ Stand: 28.12.2026, Version 0.3.1
 | 9 | Android mit Material 3 Expressive | geplant |
 | 10 | iOS mit den Human Interface Guidelines | geplant |
 | 11 | Arbeitsweise | wird gemeinsam ausgearbeitet, Notizen unten |
+
+## Stand der Messung (Schritt 4)
+
+Erster vollständiger Lauf am 28.12.2026 mit Version 0.3.0, ein Durchgang je Aufgabe:
+
+- mit Regeln besser bei 2 von 11 Aufgaben, gleich bei 9, schlechter bei keiner
+- alle fünf Security-Aufgaben auch ohne Regeln fehlerfrei
+- Aufwand mit Regeln 45 % mehr Kosten und 30 % mehr Zeit
+
+Die Aufgaben sind zu leicht und zu genau beschrieben, um den Nutzen der Regeln zu zeigen. Ein Durchgang ist außerdem zu wenig, deshalb steht `effect` überall noch auf `untested`. Nächster Schritt: schwerere Aufgaben, so knapp formuliert wie im Alltag und mit vorhandenem Code. Danach kürzen, was nichts bringt.
 
 UX/UI steht vor Android und iOS, weil beide darauf aufbauen. Arbeitsweise hängt an keinem anderen Schritt und kann jederzeit vorgezogen werden.
 

@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mit und ohne Regeln</title>
+<meta name="claude:search" content="Vergleich von Antworten, die Claude mit und ohne ein Regelwerk gegeben hat. Webseiten und Komponenten laufen direkt nebeneinander, Texte sind gesetzt, Code lässt sich aufklappen. Zu jeder Aufgabe steht, welche Kriterien erfüllt sind.">
 <style>
   :root {
     color-scheme: light dark;
@@ -16,80 +17,92 @@
     --yes: light-dark(#1a6b3c, #7ccf9b);
     --no: light-dark(#a8321f, #f39a88);
   }
-  * { box-sizing: border-box }
-  body { margin: 0; background: var(--ground); color: var(--ink); font: 1rem/1.5 system-ui, sans-serif }
+  :root[data-theme=light] { color-scheme: light }
+  :root[data-theme=dark] { color-scheme: dark }
+  * { box-sizing: border-box; min-width: 0 }
+  body { margin: 0; background: var(--ground); color: var(--ink); font: 1rem/1.5 system-ui, sans-serif; overflow-x: clip }
   h1, h2, h3, p { margin: 0 }
-  h1 { font-size: 1.375rem; line-height: 1.25 }
-  h2 { font-size: 1.625rem; line-height: 1.2; text-wrap: balance }
+  h1 { font-size: 2rem; line-height: 1.15 }
+  h2 { font-size: 1.5rem; line-height: 1.2; text-wrap: balance }
   h3 { font-size: 1rem }
   button, select { font: inherit; color: inherit }
   :focus-visible { outline: 2px solid var(--mark); outline-offset: 2px }
   .quiet { color: var(--quiet) }
-  .top { padding: 1.25rem 1.5rem 1rem }
-  .top p { margin-top: .25rem }
-  .frame { display: grid; grid-template-columns: 17rem minmax(0, 1fr); gap: 2rem; padding: 0 1.5rem 3rem }
+  .top { padding: 1.5rem 1.5rem 1.25rem }
+  .top p { margin-top: .25rem; max-width: 70ch }
+  .top #sum { font-size: 1.125rem; margin-top: .5rem }
+  .frame { display: grid; grid-template-columns: 17rem minmax(0, 1fr); gap: 2rem; padding: 0 1.5rem 4rem }
   nav ul { list-style: none; margin: 0; padding: 0; position: sticky; top: 1rem }
-  nav button { width: 100%; text-align: left; padding: .5rem .75rem; border: 0; border-radius: 6px; background: none; cursor: pointer; line-height: 1.3 }
-  nav button:hover { background: var(--sheet) }
-  nav button[aria-current] { background: var(--sheet); box-shadow: inset 0 0 0 1px var(--line); font-weight: 600 }
+  nav a { display: block; padding: .5rem .75rem; border-radius: 6px; line-height: 1.3; color: inherit; text-decoration: none }
+  nav a:hover { background: var(--sheet) }
+  nav a[aria-current] { background: var(--sheet); box-shadow: inset 0 0 0 1px var(--line); font-weight: 600 }
   nav small { display: block; font-size: .875rem; font-weight: 400; color: var(--quiet); font-variant-numeric: tabular-nums }
-  nav select { display: none; width: 100%; min-height: 2.75rem; padding: 0 .75rem; border: 1px solid var(--line); border-radius: 6px; background: var(--sheet) }
+  .task { padding-bottom: 4.5rem; scroll-margin-top: 1rem }
+  .task > .quiet { margin-top: .25rem }
   details { margin-top: .75rem }
-  summary { cursor: pointer; color: var(--mark); width: fit-content }
+  summary { cursor: pointer; color: var(--mark); width: fit-content; padding-block: .25rem }
   .prompt { margin-top: .5rem; max-width: 70ch; white-space: pre-wrap; overflow-wrap: anywhere }
-  .tools { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin: 1.5rem 0 .75rem }
-  .choice { display: flex; gap: .25rem }
-  .choice button { min-height: 2.25rem; padding: 0 .75rem; border: 1px solid var(--line); border-radius: 6px; background: none; cursor: pointer }
+  .hint { margin-top: .75rem }
+  .tools:empty { display: none }
+  .tools { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin-top: 1rem }
+  .choice { display: flex; flex-wrap: wrap; gap: .25rem }
+  .choice button { min-height: 2.5rem; padding: 0 .75rem; border: 1px solid var(--line); border-radius: 6px; background: none; cursor: pointer }
   .choice button[aria-pressed=true] { background: var(--ink); color: var(--ground); border-color: var(--ink) }
-  .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem }
-  .side header { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem; margin-bottom: .5rem }
+  .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1rem }
+  .side header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 .5rem; margin-bottom: .5rem }
   .side header button { border: 0; background: none; padding: .25rem 0; color: var(--mark); cursor: pointer }
-  .view { height: min(72vh, 52rem); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; background: #fff; position: relative }
+  .view { height: min(76vh, 54rem); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; background: #fff; position: relative }
   .view iframe { border: 0; transform-origin: 0 0; position: absolute; inset: 0 auto auto 0 }
-  .answer { height: auto; max-height: min(72vh, 52rem); overflow: auto; padding: 1rem 1.25rem; background: var(--sheet) }
-  .answer p { white-space: pre-wrap; overflow-wrap: anywhere; max-width: 70ch }
-  .answer pre { margin: .75rem 0; font: .8125rem/1.5 ui-monospace, monospace; white-space: pre-wrap; overflow-wrap: anywhere }
-  .note { margin-top: .75rem; white-space: pre-wrap; max-width: 70ch }
-  table { width: 100%; max-width: 48rem; border-collapse: collapse; margin-top: .75rem }
-  caption { text-align: left; font-weight: 600; margin-top: 2rem }
+  .view.component { height: 34rem }
+  .text { height: auto; padding: 1.5rem; background: var(--sheet); font-size: 1.0625rem; line-height: 1.6 }
+  .text > * { max-width: 38rem; overflow-wrap: anywhere }
+  .text p { margin-top: .75rem; white-space: pre-line }
+  .text h4 { margin: 1.5rem 0 0; font-size: 1.25rem; line-height: 1.3 }
+  .text h4.first { font-size: 1.75rem; line-height: 1.2 }
+  .text > :first-child { margin-top: 0 }
+  .code { height: auto; max-height: 76vh; overflow: auto; padding: 1rem 1.25rem; background: var(--sheet) }
+  .code p { white-space: pre-wrap; overflow-wrap: anywhere; max-width: 70ch }
+  .code pre { margin: .75rem 0; font: .8125rem/1.5 ui-monospace, monospace; white-space: pre-wrap; overflow-wrap: anywhere }
+  table { width: 100%; max-width: 48rem; border-collapse: collapse; margin-top: 1.25rem }
   th, td { padding: .5rem .75rem .5rem 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; font-weight: 400 }
   thead th { color: var(--quiet); font-size: .875rem }
   td { width: 7.5rem; white-space: nowrap }
-  tr.differs th { font-weight: 600 }
   .yes { color: var(--yes) } .no { color: var(--no) }
   dialog { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: var(--ground); color: var(--ink) }
   dialog[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) }
-  dialog header { display: flex; justify-content: space-between; align-items: center; padding: .5rem 1rem }
+  dialog header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .5rem 1rem }
   dialog header button { min-height: 2.75rem; padding: 0 1rem; border: 1px solid var(--line); border-radius: 6px; background: none; cursor: pointer }
-  dialog .view { height: auto; border-width: 1px 0 0; border-radius: 0 }
-  dialog .answer { max-height: none }
+  dialog .view { height: auto !important; border-width: 1px 0 0; border-radius: 0 }
   dialog iframe { width: 100%; height: 100% }
   @media (max-width: 52rem) {
     .top { padding: 1rem }
-    .frame { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; padding: 0 1rem 2rem }
-    nav ul { display: none } nav select { display: block }
+    h1 { font-size: 1.625rem }
+    .frame { grid-template-columns: minmax(0, 1fr); padding: 0 1rem 2rem }
+    nav { display: none }
     .pair { gap: .5rem }
-    .pair.text { grid-template-columns: minmax(0, 1fr); gap: 1.5rem }
-    .pair:not(.text) .view { height: 60vh }
-    .side header { flex-wrap: wrap }
+    .pair.stack { grid-template-columns: minmax(0, 1fr); gap: 1.5rem }
+    .view { height: 62vh }
+    .view.component { height: 30rem }
+    .text { height: auto; padding: 1rem }
+    .code { height: auto }
     td { width: 5.75rem; padding-right: 0 }
   }
 </style>
 </head>
 <body>
 <div class="top"><h1>Mit und ohne Regeln</h1><p id="sum"></p><p class="quiet" id="meta"></p></div>
-<div class="frame">
-  <nav aria-label="Aufgaben"><ul id="list"></ul><select id="pick" aria-label="Aufgabe"></select></nav>
-  <main id="main"></main>
-</div>
+<div class="frame"><nav aria-label="Aufgaben"><ul id="list"></ul></nav><main id="main"></main></div>
 <dialog id="big" aria-labelledby="bigTitle"><header><h2 id="bigTitle"></h2><button autofocus>Schließen</button></header><div class="view"></div></dialog>
 <script>
+{
 const data = "DATA"
 const $ = (s, root = document) => root.querySelector(s)
 const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids.filter((k) => k != null)); return n }
-const percent = (v) => (v == null ? '–' : `${Math.round(v * 100)} %`)
+const num = (v, digits = 0) => v.toLocaleString('de-DE', { minimumFractionDigits: digits, maximumFractionDigits: digits })
+const percent = (v) => (v == null ? '–' : `${num(v * 100)} %`)
 const SIDES = [['with', 'Mit Regeln'], ['without', 'Ohne Regeln']]
-const state = { at: 0, run: 0, width: innerWidth < 832 ? 390 : 1280, show: 'page' }
+const CDN = 'https://cdn.jsdelivr.net/npm/'
+const LIBS = ['react@18.3.1/umd/react.production.min.js', 'react-dom@18.3.1/umd/react-dom.production.min.js', '@babel/standalone@7.26.4/babel.min.js']
 
 /** Splits an answer into text and code blocks. A missing closing fence means the answer was cut off. */
 function parts(answer) {
@@ -103,99 +116,158 @@ function parts(answer) {
   if (answer.slice(last).trim()) out.push({ text: answer.slice(last).trim() })
   return out
 }
-const htmlOf = (answer) => parts(answer ?? '').find((p) => p.code && (p.lang === 'html' || /^\s*<!doctype html/i.test(p.code)) && /<body|<!doctype/i.test(p.code))?.code
+const htmlOf = (answer) => parts(answer ?? '').find((p) => p.code && /<body|<!doctype/i.test(p.code))?.code
+
+/** Runs a React component from an answer with sample data. Everything it imports besides react comes from `api`. */
+function componentPage(code, preview, state) {
+  const js = (v) => JSON.stringify(v).replaceAll('<', '\\u003c')
+  const close = '</' + 'script>'
+  return `<!DOCTYPE html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<style>body{margin:1rem;font:1rem/1.5 system-ui,sans-serif;color:#1b1f20;background:#fff}#asked{margin:0 0 1rem;padding:.5rem .75rem;background:#e9ecee;border-radius:6px}#asked:empty{display:none}</style>
+<p id="asked" role="status"></p><div id="root">Vorschau wird geladen …</div>
+${LIBS.map((l) => `<script src="${CDN}${l}">${close}`).join('')}
+<script>{
+const root = document.getElementById('root')
+const fail = (e) => { root.textContent = 'Die Vorschau läuft hier nicht: ' + e }
+window.confirm = (text) => { document.getElementById('asked').textContent = 'Fenster des Browsers: ' + text + ' (hier automatisch bestätigt)'; return true }
+if (!window.Babel || !window.ReactDOM) fail('Für React ist eine Internetverbindung nötig.')
+else try {
+  const out = Babel.transform(${js(code)}, { filename: 'answer.tsx', presets: ['typescript', ['react', { runtime: 'classic' }]], plugins: ['transform-modules-commonjs'] }).code
+  const api = (${preview.api})(${js(state)})
+  window.answer = { exports: {} }
+  window.load = (name) => (name === 'react' ? React : api)
+  addEventListener('error', (e) => fail(e.message))
+  document.body.append(Object.assign(document.createElement('script'), { textContent: '(function (require, module, exports) {' + out + '\\n})(load, answer, answer.exports)' }))
+  const found = answer.exports[${js(preview.component)}] || answer.exports.default
+  ReactDOM.createRoot(root).render(React.createElement(found))
+} catch (e) { fail(e.message) }
+}${close}</html>`
+}
 
 function frame(html, title) {
   const f = el('iframe', { title, srcdoc: html })
   f.setAttribute('sandbox', 'allow-scripts')
   return f
 }
-function answerView(run) {
-  const box = el('div', { className: 'view answer', tabIndex: 0 })
-  if (!run) box.append(el('p', { textContent: 'Diese Seite wurde nicht ausgeführt.' }))
-  else if (!run.answer) box.append(el('p', { textContent: run.error ? `Abgebrochen: ${run.error}` : 'Die Antwort wurde in diesem Lauf nicht gespeichert.' }))
+const missing = (run) => (!run ? 'Diese Seite wurde nicht ausgeführt.' : run.error ? `Abgebrochen: ${run.error}` : 'Die Antwort wurde in diesem Lauf nicht gespeichert.')
+
+function codeView(run) {
+  const box = el('div', { className: 'view code', tabIndex: 0 })
+  if (!run?.answer) box.append(el('p', { textContent: missing(run) }))
   else for (const p of parts(run.answer)) box.append(p.code ? el('pre', { textContent: p.code }) : el('p', { textContent: p.text }))
   return box
 }
-const sizes = new ResizeObserver((entries) => entries.forEach(({ target, contentRect: r }) => {
-  const f = $('iframe', target), scale = r.width / state.width
-  if (f) Object.assign(f.style, { width: `${state.width}px`, height: `${r.height / scale}px`, transform: `scale(${scale})` })
-}))
-
-function choice(label, options, current, set) {
-  const box = el('div', { className: 'choice' })
-  box.setAttribute('role', 'group'); box.setAttribute('aria-label', label)
-  for (const [value, text] of options) {
-    const b = el('button', { textContent: text, onclick: () => { set(value); draw(); $(`[data-v="${label}${value}"]`)?.focus() } })
-    b.dataset.v = label + value
-    b.setAttribute('aria-pressed', value === current)
-    box.append(b)
+/** Headings and paragraphs are enough for the texts in the suite. */
+function textView(run) {
+  const box = el('div', { className: 'view text' })
+  if (!run?.answer) return codeView(run)
+  for (const block of run.answer.trim().split(/\n{2,}/)) {
+    const h = block.match(/^(#{1,4}) (.+)$/)
+    box.append(h ? el('h4', { className: h[1] === '#' ? 'first' : '', textContent: h[2] }) : el('p', { textContent: block.replaceAll('**', '') }))
   }
   return box
 }
-function enlarge(title, run, html) {
+const sizes = new ResizeObserver((entries) => entries.forEach(({ target, contentRect: r }) => {
+  const f = $('iframe', target), width = Number(target.dataset.width) || r.width, scale = r.width / width
+  if (f && r.width) Object.assign(f.style, { width: `${width}px`, height: `${r.height / scale}px`, transform: `scale(${scale})` })
+}))
+
+function enlarge(title, view) {
   const d = $('#big')
   $('#bigTitle').textContent = title
-  $('.view', d).replaceWith(html ? el('div', { className: 'view' }, frame(html, title)) : answerView(run))
+  $('.view', d).replaceWith(view)
   d.showModal()
 }
 $('#big button').onclick = () => $('#big').close()
+$('#big').onclose = () => $('#big .view').replaceChildren()
 
 function verdict(g) {
   if (!g) return el('td', { className: 'quiet', textContent: 'entfällt' })
   return el('td', { className: g.passed ? 'yes' : 'no', textContent: g.passed ? '✓ erfüllt' : '✗ verfehlt', title: g.why })
 }
-function draw() {
-  sizes.disconnect()
-  const c = data.cases[state.at]
-  const count = Math.max(c.with.length, c.without.length)
-  state.run = Math.min(state.run, count - 1)
-  const runs = Object.fromEntries(SIDES.map(([k]) => [k, c[k][state.run]]))
-  const pages = Object.fromEntries(SIDES.map(([k]) => [k, htmlOf(runs[k]?.answer)]))
-  const hasPages = Boolean(pages.with || pages.without), asPage = hasPages && state.show === 'page'
+const tableOf = (rows) => el('table', {},
+  el('thead', {}, el('tr', {}, ...['Kriterium', 'Mit', 'Ohne'].map((t) => el('th', { scope: 'col', textContent: t })))),
+  el('tbody', {}, ...rows.map((r) => el('tr', {}, el('th', { scope: 'row', textContent: r.title, title: r.rule }), verdict(r.a), verdict(r.b)))))
 
-  const pair = el('div', { className: asPage ? 'pair' : 'pair text' })
-  for (const [key, title] of SIDES) {
-    const html = asPage && pages[key]
-    const view = html ? el('div', { className: 'view' }, frame(html, `${c.title}, ${title}`)) : answerView(runs[key])
-    pair.append(el('section', { className: 'side' },
-      el('header', {}, el('h3', { textContent: title }), el('button', { textContent: 'Groß ansehen', ariaLabel: `${title} groß ansehen`, onclick: () => enlarge(title, runs[key], html) })),
-      view,
-      html ? el('details', {}, el('summary', { textContent: 'Was Claude dazu schrieb' }), el('p', { className: 'note', textContent: parts(runs[key].answer).filter((p) => p.text).map((p) => p.text).join('\n\n') })) : null))
-    if (html) sizes.observe(view)
-  }
-
-  const tools = el('div', { className: 'tools' },
-    hasPages ? choice('Ansicht', [['page', 'Webseite'], ['answer', 'Code und Text']], state.show, (v) => (state.show = v)) : null,
-    asPage ? choice('Breite', [[1280, 'Computer'], [390, 'Handy']], state.width, (v) => (state.width = v)) : null,
-    count > 1 ? choice('Lauf', Array.from({ length: count }, (_, i) => [i, `Lauf ${i + 1}`]), state.run, (v) => (state.run = v)) : null)
-
-  const rows = c.criteria.map((k) => ({ ...k, a: runs.with?.graders[k.name], b: runs.without?.graders[k.name] }))
-    .map((r) => ({ ...r, differs: Boolean(r.a && r.b && r.a.passed !== r.b.passed) }))
-    .sort((x, y) => y.differs - x.differs)
-  const table = el('table', {}, el('caption', { textContent: 'Was geprüft wurde' }),
-    el('thead', {}, el('tr', {}, ...['Kriterium', 'Mit', 'Ohne'].map((t) => el('th', { scope: 'col', textContent: t })))),
-    el('tbody', {}, ...rows.map((r) => el('tr', { className: r.differs ? 'differs' : '' }, el('th', { scope: 'row', textContent: r.title, title: r.rule }), verdict(r.a), verdict(r.b)))))
-
-  $('#main').replaceChildren(el('h2', { textContent: c.title }),
-    el('details', {}, el('summary', { textContent: 'Aufgabe lesen' }), el('p', { className: 'prompt', textContent: c.prompt })),
-    tools, pair, table)
-  document.querySelectorAll('#list button').forEach((b, i) => (i === state.at ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current')))
-  $('#pick').value = state.at
+function kindOf(c) {
+  const answers = SIDES.flatMap(([k]) => c[k].map((r) => r.answer)).filter(Boolean)
+  if (answers.some(htmlOf)) return 'page'
+  if (c.preview && answers.length) return 'component'
+  if (answers.length && answers.every((a) => parts(a).every((p) => p.text))) return 'text'
+  return 'code'
 }
-const go = (i) => { state.at = i; state.run = 0; draw(); scrollTo(0, 0) }
-data.cases.forEach((c, i) => {
-  const line = `${percent(c.score)} mit, ${percent(c.scoreWithout)} ohne`
-  $('#list').append(el('li', {}, el('button', { onclick: () => go(i) }, c.title, el('small', { textContent: line }))))
-  $('#pick').append(el('option', { value: i, textContent: `${c.title} (${line})` }))
-})
-$('#pick').onchange = (e) => go(Number(e.target.value))
+const ORDER = ['page', 'component', 'text', 'code']
+const cases = data.cases.map((c) => ({ ...c, kind: kindOf(c) })).sort((a, b) => ORDER.indexOf(a.kind) - ORDER.indexOf(b.kind))
 
-const both = data.cases.filter((c) => c.scoreWithout != null)
+function task(c) {
+  const state = { run: 0, width: innerWidth < 832 ? 390 : 1280, api: c.preview?.states[0][0] }
+  const body = el('div'), box = el('section', { className: 'task', id: c.name }, el('h2', { textContent: c.title }),
+    el('details', {}, el('summary', { textContent: 'Aufgabe lesen' }), el('p', { className: 'prompt', textContent: c.prompt })), body)
+  const choice = (label, options, key) => {
+    const group = el('div', { className: 'choice' })
+    group.setAttribute('role', 'group'); group.setAttribute('aria-label', label)
+    options.forEach(([value, text], i) => {
+      const b = el('button', { textContent: text, onclick: () => { state[key] = value; draw(); body.querySelectorAll(`[aria-label="${label}"] button`)[i].focus() } })
+      b.setAttribute('aria-pressed', value === state[key])
+      group.append(b)
+    })
+    return group
+  }
+  function live(run, title) {
+    if (c.kind === 'page' && htmlOf(run?.answer)) {
+      const v = el('div', { className: 'view' }, frame(htmlOf(run.answer), title)); v.dataset.width = state.width; return v
+    }
+    const code = c.kind === 'component' && parts(run?.answer ?? '').filter((p) => p.code).map((p) => p.code).join('\n')
+    if (code) return el('div', { className: 'view component' }, frame(componentPage(code, c.preview, state.api), title))
+    return c.kind === 'text' ? textView(run) : codeView(run)
+  }
+  function draw() {
+    const count = Math.max(c.with.length, c.without.length)
+    const runs = Object.fromEntries(SIDES.map(([k]) => [k, c[k][state.run]]))
+    const framed = c.kind === 'page' || c.kind === 'component'
+    const pairOf = (make, className) => el('div', { className }, ...SIDES.map(([k, title]) => {
+      const view = make(runs[k], `${c.title}, ${title}`)
+      if ($('iframe', view)) sizes.observe(view)
+      return el('section', { className: 'side' }, el('header', {}, el('h3', { textContent: title }),
+        framed && make === live ? el('button', { textContent: 'Groß ansehen', ariaLabel: `${title} groß ansehen`, onclick: () => enlarge(title, make(runs[k], title)) }) : null), view)
+    }))
+    const codeFold = (label) => {
+      const d = el('details', {}, el('summary', { textContent: label }))
+      d.addEventListener('toggle', () => d.open && d.children.length === 1 && d.append(pairOf(codeView, 'pair stack')))
+      return d
+    }
+    const rows = c.criteria.map((k) => ({ ...k, a: runs.with?.graders[k.name], b: runs.without?.graders[k.name] }))
+    const open = rows.filter((r) => [r.a, r.b].some((g) => g && !g.passed)), fine = rows.filter((r) => !open.includes(r))
+    const stored = runs.with?.answer || runs.without?.answer
+    body.replaceChildren(el('div', { className: 'tools' },
+      c.kind === 'page' ? choice('Breite', [[1280, 'Computer'], [390, 'Handy']], 'width') : null,
+      c.kind === 'component' ? choice('Zustand', c.preview.states, 'api') : null,
+      count > 1 ? choice('Lauf', Array.from({ length: count }, (_, i) => [i, `Lauf ${i + 1}`]), 'run') : null),
+    ...[framed || c.kind === 'text' ? pairOf(live, c.kind === 'page' ? 'pair' : 'pair stack') : null,
+      c.kind === 'component' ? el('p', { className: 'quiet hint', textContent: 'Ohne Farben und Abstände, weil die Aufgabe nur das Verhalten verlangt hat. Die Einträge sind Beispiele.' }) : null,
+      framed ? codeFold('Code und Erklärung ansehen') : c.kind === 'code' ? (stored ? codeFold('Antworten ansehen') : el('p', { className: 'quiet', textContent: missing({}) })) : null,
+      open.length ? tableOf(open) : null,
+      fine.length ? el('details', {}, el('summary', { textContent: open.length ? `${fine.length} weitere Kriterien, alle erfüllt` : `Alle ${fine.length} Kriterien erfüllt, mit und ohne Regeln`.replace('Alle 1 Kriterien', 'Das Kriterium ist') }), tableOf(fine)) : null].filter(Boolean))
+  }
+  draw()
+  return box
+}
+
+for (const c of cases) {
+  $('#main').append(task(c))
+  $('#list').append(el('li', {}, el('a', { href: `#${c.name}` }, c.title, el('small', { textContent: `${percent(c.score)} mit, ${percent(c.scoreWithout)} ohne` }))))
+}
+const seen = new IntersectionObserver((entries) => entries.filter((e) => e.isIntersecting).forEach((e) => {
+  document.querySelectorAll('#list a').forEach((a) => (a.hash === `#${e.target.id}` ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')))
+}), { rootMargin: '-20% 0px -75% 0px' })
+document.querySelectorAll('.task').forEach((t) => seen.observe(t))
+
+const both = cases.filter((c) => c.scoreWithout != null)
 const n = (f) => both.filter(f).length
+const total = (k, field) => cases.reduce((sum, c) => sum + c[k].reduce((s, r) => s + r[field], 0), 0)
 $('#sum').textContent = `Mit Regeln besser bei ${n((c) => c.score > c.scoreWithout)}, gleich bei ${n((c) => c.score === c.scoreWithout)}, schlechter bei ${n((c) => c.score < c.scoreWithout)} von ${both.length} ${both.length === 1 ? 'Aufgabe' : 'Aufgaben'}.${data.partial ? ' Der Lauf wurde nicht zu Ende geführt.' : ''}`
-$('#meta').textContent = `Rulebook ${data.version}, Claude Code ${data.claude}, ${new Date(data.startedAt).toLocaleString('de-DE', { dateStyle: 'medium', timeStyle: 'short' })}`
-draw()
+$('#meta').textContent = `Aufwand mit Regeln ${num(total('with', 'seconds'))} s und ${num(total('with', 'cost'), 2)} $, ohne ${num(total('without', 'seconds'))} s und ${num(total('without', 'cost'), 2)} $ (Listenpreis). Rulebook ${data.version}, Claude Code ${data.claude}, ${new Date(data.startedAt).toLocaleString('de-DE', { dateStyle: 'medium', timeStyle: 'short' })}.`
+}
 </script>
 </body>
 </html>
