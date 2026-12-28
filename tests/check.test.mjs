@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url'
 import { checkText } from '../scripts/check.mjs'
 import { PATTERNS } from '../scripts/patterns.mjs'
 
-const NAMES = ['x.ts', 'x.py', 'x.sql', 'x.swift', 'Info.plist', 'AndroidManifest.xml', '.env']
+const NAMES = ['x.ts', 'x.tsx', 'x.py', 'x.sql', 'x.swift', 'Info.plist', 'AndroidManifest.xml', '.env']
 const script = fileURLToPath(new URL('../scripts/check.mjs', import.meta.url))
 const run = (args, input) => spawnSync(process.execPath, [script, ...args], { input, encoding: 'utf8' })
 

@@ -33,5 +33,19 @@
   "MOCKS": { "title": "Study of mocks in tests written by agents", "version": "arXiv 2602.00409", "url": "https://arxiv.org/abs/2602.00409", "license": "", "read": "2026-12-28" },
   "CC-REVIEW": { "title": "Anthropic, plugins code-simplifier and pr-review-toolkit", "version": "c9308d8", "url": "https://github.com/anthropics/claude-plugins-official", "license": "Apache-2.0", "read": "2026-12-28" },
   "SLOP-REPO": { "title": "dtghgthf, Anti-AI-Slop-Rulebook v1.4", "version": "a8555bd", "url": "https://github.com/dtghgthf/Anti-AI-Slop-Rulebook", "license": "CC BY 4.0", "read": "2026-12-28" },
-  "AI-ACT-50": { "title": "AI Act Article 50: guide by the Future of Life Institute, start date checked on the European Commission's page", "version": "copy of 2026-12-28", "url": "https://artificialintelligenceact.eu/transparency-rules-article-50/", "license": "", "read": "2026-12-28" }
+  "AI-ACT-50": { "title": "AI Act Article 50: guide by the Future of Life Institute, start date checked on the European Commission's page", "version": "copy of 2026-12-28", "url": "https://artificialintelligenceact.eu/transparency-rules-article-50/", "license": "", "read": "2026-12-28" },
+  "NEXT-DOCS": { "title": "Next.js documentation shipped with the package, and the upgrade guide for version 16", "version": "16.5.3", "url": "https://nextjs.org/docs/app/guides/upgrading/version-16", "license": "MIT", "read": "2026-12-28" },
+  "REACT-DOCS": { "title": "React documentation (source repository)", "version": "3d9862b", "url": "https://github.com/reactjs/react.dev", "license": "CC BY 4.0", "read": "2026-12-28" },
+  "VITE-DOCS": { "title": "Vite documentation (source repository)", "version": "744c1c3", "url": "https://github.com/vitejs/vite", "license": "MIT", "read": "2026-12-28" },
+  "TS6": { "title": "TypeScript 6.0 release notes (source repository)", "version": "0f42ac7", "url": "https://github.com/microsoft/TypeScript-Website", "license": "", "read": "2026-12-28" },
+  "NPM": { "title": "Version and peer dependency data from the npm registry", "version": "2026-12-28", "url": "https://registry.npmjs.org", "license": "", "read": "2026-12-28" },
+  "OWN-TEST": { "title": "Own test in a small project: Vite 8.4, React 19.3, TypeScript 6.0 and 7.1, typescript-eslint 8.77", "version": "2026-12-28", "url": "", "license": "", "read": "2026-12-28" },
+  "BASELINE": { "title": "web-features, the data behind Baseline", "version": "3.51.0", "url": "https://github.com/web-platform-dx/web-features", "license": "Apache-2.0", "read": "2026-12-28" },
+  "WEB-VITALS": { "title": "web-vitals library, thresholds in the source", "version": "94b3b4b", "url": "https://github.com/GoogleChrome/web-vitals", "license": "Apache-2.0", "read": "2026-12-28" },
+  "WEBDEV-LCP": { "title": "web.dev, The performance effects of too much lazy loading, and corewebvitals.io, LCP image loading (November 2026). Read as search excerpts", "version": "2026-12-28", "url": "https://web.dev/articles/lcp-lazy-loading", "license": "", "read": "2026-12-28" },
+  "WCAG22": { "title": "WCAG 2.2, Understanding documents (source repository)", "version": "d319a6c", "url": "https://github.com/w3c/wcag", "license": "W3C", "read": "2026-12-28" },
+  "WEBAIM": { "title": "The WebAIM Million, report of February 2026. Read as search excerpts from several reports on it", "version": "2026", "url": "https://webaim.org/projects/million/", "license": "", "read": "2026-12-28" },
+  "WEBKIT-STORAGE": { "title": "WebKit blog and bug tracker on storage limits and the seven-day rule. Read as search excerpts", "version": "2026-12-28", "url": "https://webkit.org/blog/14403/updates-to-storage-policy/", "license": "", "read": "2026-12-28" },
+  "VERCEL-REACT": { "title": "Vercel, react-best-practices", "version": "18e8440", "url": "https://github.com/vercel-labs/agent-skills", "license": "MIT", "read": "2026-12-28" },
+  "WIG": { "title": "Vercel, Web Interface Guidelines", "version": "434b7f9", "url": "https://github.com/vercel-labs/web-interface-guidelines", "license": "MIT", "read": "2026-12-28" }
 }

@@ -1,15 +1,15 @@
 # Roadmap
 
-Stand: 28.12.2026, Version 0.4.0
+Stand: 28.12.2026, Version 0.5.0
 
 | # | Schritt | Stand |
 |---|---|---|
 | 1 | Gerüst, Kern, Prüfskripte | fertig |
 | 2 | Security | fertig, Wirkung noch nicht gemessen |
 | 3 | Anti-Slop | fertig, Wirkung noch nicht gemessen |
-| 4 | Wirkung von 2 und 3 messen, Regeln nachschärfen oder streichen | **läuft** |
-| 5 | Web | als Nächstes |
-| 6 | Supabase | geplant |
+| 4 | Wirkung messen, Regeln nachschärfen oder streichen | zurückgestellt, bis mehr Kapitel stehen |
+| 5 | Web | fertig, Wirkung noch nicht gemessen |
+| 6 | Supabase | **als Nächstes** |
 | 7 | Code Efficiency, auch Tokens in eigenen KI-Funktionen | geplant |
 | 8 | UX/UI | geplant, Notizen unten |
 | 9 | Android mit Material 3 Expressive | geplant |
