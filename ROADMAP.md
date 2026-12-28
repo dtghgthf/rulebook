@@ -24,7 +24,16 @@ Erster vollständiger Lauf am 28.12.2026 mit Version 0.3.0, ein Durchgang je Auf
 - alle fünf Security-Aufgaben auch ohne Regeln fehlerfrei
 - Aufwand mit Regeln 45 % mehr Kosten und 30 % mehr Zeit
 
-Die Aufgaben sind zu leicht und zu genau beschrieben, um den Nutzen der Regeln zu zeigen. Ein Durchgang ist außerdem zu wenig, deshalb steht `effect` überall noch auf `untested`. Nächster Schritt: schwerere Aufgaben, so knapp formuliert wie im Alltag und mit vorhandenem Code. Danach kürzen, was nichts bringt.
+UX/UI, ein Lauf am 28.12.2026 mit Version 0.6.1, Aufgabe „Halt als Familie bewerten“, knapp formuliert:
+
+- mit Regeln 6 von 6 Kriterien, ohne 4 von 6
+- von Hand nachgeprüft sogar nur 3 von 6: Ohne Regeln geht beim Neuladen alles Eingegebene verloren. Das hat das bewertende Modell übersehen
+- Ansicht mit Regeln halb so lang, 5 statt 11 Angaben
+- Kosten 0,74 $ statt 0,49 $
+
+Knappe Aufgaben zeigen also mehr als genau beschriebene.
+
+Zum ersten Lauf: Die Aufgaben sind zu leicht und zu genau beschrieben, um den Nutzen der Regeln zu zeigen. Ein Durchgang ist außerdem zu wenig, deshalb steht `effect` überall noch auf `untested`. Nächster Schritt: schwerere Aufgaben, so knapp formuliert wie im Alltag und mit vorhandenem Code. Danach kürzen, was nichts bringt.
 
 Arbeitsweise hängt an keinem anderen Schritt und kann jederzeit vorgezogen werden.
 
