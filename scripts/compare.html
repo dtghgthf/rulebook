@@ -144,8 +144,11 @@ else try {
 }${close}</html>`
 }
 
+/** The sandbox forbids storage and browser dialogs. Without a stand-in, pages that use them would stay empty. */
+const STANDIN = '<script>(() => { const s = () => { const m = new Map(); return { getItem: (k) => m.get(String(k)) ?? null, setItem: (k, v) => void m.set(String(k), String(v)), removeItem: (k) => void m.delete(String(k)), clear: () => m.clear(), key: (i) => [...m.keys()][i] ?? null, get length() { return m.size } } }; for (const n of ["localStorage", "sessionStorage"]) Object.defineProperty(window, n, { value: s(), configurable: true }); window.confirm = () => true; window.alert = () => {}; window.prompt = (t, v = "") => v })()</' + 'script>'
+const withStandin = (html) => (/<head[^>]*>/i.test(html) ? html.replace(/<head[^>]*>/i, (m) => m + STANDIN) : html.replace(/^(\s*<!doctype[^>]*>)?/i, (m) => m + STANDIN))
 function frame(html, title) {
-  const f = el('iframe', { title, srcdoc: html })
+  const f = el('iframe', { title, srcdoc: withStandin(html) })
   f.setAttribute('sandbox', 'allow-scripts')
   return f
 }

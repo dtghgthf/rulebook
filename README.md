@@ -45,7 +45,7 @@ node --test 'tests/*.test.mjs'        # Tests des Checkers
 claude plugin eval .                  # Wirkung messen: dieselbe Aufgabe mit und ohne Regeln
 ```
 
-`claude plugin eval .` verbraucht dein Kontingent: 14 Aufgaben, je dreimal mit und dreimal ohne Regeln, also 84 Läufe und dazu kurze Bewertungen. Günstiger zum Reinschauen: `claude plugin eval . --case invoice-route --runs 1`.
+`claude plugin eval .` verbraucht dein Kontingent: 16 Aufgaben, je dreimal mit und dreimal ohne Regeln, also 96 Läufe und dazu kurze Bewertungen. Günstiger zum Reinschauen: `claude plugin eval . --case invoice-route --runs 1`.
 
 Danach beide Antworten nebeneinander ansehen, mit und ohne Regeln. Webseiten und React-Komponenten laufen dort direkt (für React ist eine Internetverbindung nötig):
 
