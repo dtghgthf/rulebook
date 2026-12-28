@@ -30,6 +30,7 @@ Danach gilt der Kern in jeder neuen Sitzung. Zum Ausprobieren ohne Installation:
 | Kapitel | Stand |
 |---|---|
 | Security | da, Wirkung noch nicht gemessen |
+| UX/UI (Job der Ansicht, Aufbau, Bedienelemente, Formulare, Rückmeldung, Prüfen) | da, Wirkung noch nicht gemessen |
 | Web (React, Next.js, Vite, CSS, Tempo, PWA, Barrierefreiheit) | da, Wirkung noch nicht gemessen |
 | Anti-Slop (Design, Texte, Bedienung, Code, Bilder, Video und Ton) | da, Wirkung noch nicht gemessen |
 
@@ -44,7 +45,7 @@ node --test 'tests/*.test.mjs'        # Tests des Checkers
 claude plugin eval .                  # Wirkung messen: dieselbe Aufgabe mit und ohne Regeln
 ```
 
-`claude plugin eval .` verbraucht dein Kontingent: 13 Aufgaben, je dreimal mit und dreimal ohne Regeln, also 78 Läufe und dazu kurze Bewertungen. Günstiger zum Reinschauen: `claude plugin eval . --case invoice-route --runs 1`.
+`claude plugin eval .` verbraucht dein Kontingent: 14 Aufgaben, je dreimal mit und dreimal ohne Regeln, also 84 Läufe und dazu kurze Bewertungen. Günstiger zum Reinschauen: `claude plugin eval . --case invoice-route --runs 1`.
 
 Danach beide Antworten nebeneinander ansehen, mit und ohne Regeln. Webseiten und React-Komponenten laufen dort direkt (für React ist eine Internetverbindung nötig):
 

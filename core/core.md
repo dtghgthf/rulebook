@@ -39,5 +39,6 @@ These rules apply to all work in this project. The project's own CLAUDE.md wins 
 Load with the Skill tool when the task touches the topic. Each one points to detail files; open only those you need.
 
 - `rulebook:security`: login, permissions, databases, API routes, user input, uploads, secrets, webhooks, personal data, mobile storage, LLM features.
+- `rulebook:ux`: before building or restructuring any view, form, flow, navigation, onboarding or settings, on every platform. Starts with the job of the view.
 - `rulebook:web`: anything that runs in a browser: React, Next.js, Vite, TypeScript, CSS, speed, PWA, accessibility. Also before upgrades.
 - `rulebook:anti-slop`: new or restyled screens, pages and graphics, generated images, video and animation, any text people will read, larger code changes and reviews.

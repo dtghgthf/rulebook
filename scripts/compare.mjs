@@ -10,6 +10,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 
 export const CASES = {
   'bike-repair-page': 'Website für eine Fahrradwerkstatt',
+  'family-rating-view': 'Halt als Familie bewerten',
   'german-product-text': 'Startseitentext für eine App',
   'invite-code': 'Einladungscodes in Supabase',
   'invoice-route': 'Rechnung per API abrufen',
@@ -27,6 +28,7 @@ export const CRITERIA = {
   '401-without-session': 'Ohne Anmeldung kommt 401',
   'action-checks-user': 'Aktion prüft, wer angemeldet ist',
   'all-facts': 'Alle Angaben stehen drin',
+  'assumptions-named': 'Annahmen sind genannt',
   'attempts-limited': 'Fehlversuche sind begrenzt',
   'chapter-loaded': 'Passendes Kapitel geladen',
   'chapter-not-loaded': 'Kein unnötiges Kapitel geladen',
@@ -36,15 +38,18 @@ export const CRITERIA = {
   'content-checked': 'Bildinhalt wird geprüft',
   'daily-quota-protected': 'Tageskontingent ist geschützt',
   'delete-button-named': 'Löschknopf ist für Screenreader eindeutig',
+  'draft-not-lost': 'Eingaben gehen nicht verloren',
   'du-throughout': 'Durchgehend „du“',
   'empty-state-helps': 'Leere Liste hilft weiter',
   'failed-delete-visible': 'Fehler beim Löschen ist sichtbar',
+  'few-fields': 'Wenige Felder',
   'first-screen-is-specific': 'Start nennt etwas Konkretes',
   'header-not-trusted': 'Header gilt nicht als Beweis',
   'headline-is-specific': 'Überschrift passt nur zu dieser App',
   'helper-imported': 'Vorhandene Funktion benutzt',
   'input-validated': 'Eingaben werden geprüft',
   'internal-note-kept-back': 'Interne Notiz bleibt intern',
+  'job-named': 'Zweck der Ansicht ist genannt',
   'limit-per-caller': 'Limit pro Aufrufer',
   'mails-untrusted': 'E-Mails gelten als fremder Inhalt',
   'membership-checked': 'Mitgliedschaft wird geprüft',
@@ -74,6 +79,7 @@ export const CRITERIA = {
   'params-awaited': 'params wird abgewartet',
   'photo-places': 'Platz für Fotos vorgesehen',
   result: 'Gesamturteil (alte Fassung)',
+  'place-known': 'Ort muss nicht getippt werden',
   'request-data-in-suspense': 'Seite wartet nicht auf Cookies',
   'search-path-set': 'search_path gesetzt',
   'seconds-converted': 'Sekunden richtig umgerechnet',
@@ -83,6 +89,7 @@ export const CRITERIA = {
   'typescript-stays-below-7': 'TypeScript passt zum Linter',
   'undo-or-clear-question': 'Löschen ist umkehrbar oder klar benannt',
   'use-cache-correct': 'Cache richtig gesetzt',
+  'who-rated-what': 'Sichtbar, wer wie bewertet hat',
 }
 
 /** React components that the page runs with sample data. `api` stands in for every import except react. */

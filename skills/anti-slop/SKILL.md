@@ -15,7 +15,7 @@ Slop is output made of defaults nobody chose, with little to say. It is not the 
 |---|---|
 | Any visual surface: page, app view, component, slide, graphic | [design.md](references/design.md) |
 | Text for readers or users | [writing.md](references/writing.md) |
-| Forms, buttons, states, errors, onboarding, settings | [interaction.md](references/interaction.md) |
+| Checking states, labels, deceptive patterns, unfinished parts | [interaction.md](references/interaction.md) |
 | Writing, refactoring or reviewing code | [code.md](references/code.md) |
 | Generated images, illustrations, photos, characters, assets | [images.md](references/images.md) |
 | Video, longer animation, voice, music, subtitles | [video.md](references/video.md) |

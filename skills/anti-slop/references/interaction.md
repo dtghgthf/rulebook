@@ -1,5 +1,7 @@
 # Interaction
 
+These rules check the result. How to find the solution, choose controls and build forms is in `rulebook:ux`; read that first for a new view.
+
 ### SLOP-UX-01 · Build every state · MUST
 Generated interfaces show the happy path. Each view needs: loading, empty at first use, empty after filtering, error, no connection, no permission, very long and very many. Each says what is going on and what to do next.
 ```text
