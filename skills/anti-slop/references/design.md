@@ -106,3 +106,17 @@ On iOS and Android the platform's components, navigation, back gesture, text siz
 Don't: own switch, own tab bar, web-style cards with hover effects
 Do: system list, system sheet, dynamic type; character through content and one accent colour
 ```
+
+### SLOP-DESIGN-15 · Charts and figures show data · MUST
+No decorative curves, no tiles with round invented numbers, no caption that claims a trend nobody calculated. Without data there is no chart.
+```text
+Don't: "10.000+ zufriedene Nutzer" above a curve that rises
+Do: "37 Leute haben bisher mitgemacht", or no figure at all
+```
+
+### SLOP-DESIGN-16 · One idea per slide, post or picture · SHOULD
+One main sentence, one accent, readable on a phone. The heading states the point, not the topic. What does not fit goes into the spoken text or a handout.
+```text
+Don't: "Marktübersicht" with seven bullet points
+Do: "Zwei von drei Säulen stehen am Supermarkt" with one map
+```

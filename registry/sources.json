@@ -32,5 +32,6 @@
   "AIDEBT": { "title": "Debt Behind the AI Boom (more than 300,000 AI commits)", "version": "arXiv 2603.28592", "url": "https://arxiv.org/abs/2603.28592", "license": "", "read": "2026-12-28" },
   "MOCKS": { "title": "Study of mocks in tests written by agents", "version": "arXiv 2602.00409", "url": "https://arxiv.org/abs/2602.00409", "license": "", "read": "2026-12-28" },
   "CC-REVIEW": { "title": "Anthropic, plugins code-simplifier and pr-review-toolkit", "version": "c9308d8", "url": "https://github.com/anthropics/claude-plugins-official", "license": "Apache-2.0", "read": "2026-12-28" },
-  "SLOP-REPO": { "title": "dtghgthf, Anti-AI-Slop-Rulebook v1.4", "version": "a8555bd", "url": "https://github.com/dtghgthf/Anti-AI-Slop-Rulebook", "license": "CC BY 4.0", "read": "2026-12-28" }
+  "SLOP-REPO": { "title": "dtghgthf, Anti-AI-Slop-Rulebook v1.4", "version": "a8555bd", "url": "https://github.com/dtghgthf/Anti-AI-Slop-Rulebook", "license": "CC BY 4.0", "read": "2026-12-28" },
+  "AI-ACT-50": { "title": "AI Act Article 50: guide by the Future of Life Institute, start date checked on the European Commission's page", "version": "copy of 2026-12-28", "url": "https://artificialintelligenceact.eu/transparency-rules-article-50/", "license": "", "read": "2026-12-28" }
 }

@@ -11,6 +11,7 @@ Für Anti-Slop gilt zusätzlich:
 
 - Ein Merkmal braucht zwei unabhängige Quellen oder einen eigenen Test. Regeln mit nur einer Quelle sind Kandidaten: Beim nächsten Durchgang belegen oder streichen.
 - Messungen zählen mehr als Meinungen. Mittige Startbereiche, drei Karten und einzelne Modewörter stehen auf vielen Verbotslisten, trennen gute von generischen Seiten aber kaum. Deshalb gibt es dafür kein Verbot.
+- Ein Teil der Regeln stammt aus dem [Anti-AI-Slop-Rulebook](https://github.com/dtghgthf/Anti-AI-Slop-Rulebook) (CC BY 4.0). Die Kürzel stehen im Register hinter `SLOP-REPO:`. Ändert sich dort etwas, hier nachziehen.
 - Merkmale veralten mit jedem Modell. `SLOP-DESIGN-05` bei jedem neuen Claude-Modell neu prüfen.
 
 Macht Claude es ohne die Regel genauso gut, fliegt sie raus. Ausnahme Security: Dort darf sie als Prüfpunkt bleiben, wird aber gekürzt.
@@ -51,6 +52,10 @@ One to three sentences: what to do and what happens otherwise.
 ## Muster für den Checker
 
 In `scripts/patterns.mjs`. Jedes Muster bringt eigene Beispiele mit: `bad` muss gefunden werden, `good` nicht. Lieber eines weniger als eines, das oft falsch anschlägt.
+
+## Wirkungstests
+
+In `evals/<aufgabe>/graders/` steht je Datei genau ein Kriterium. Ein Sammelkriterium hat beim ersten Lauf nur „durchgefallen“ gemeldet, ohne zu sagen, woran. Was sich per Muster prüfen lässt, prüft `type: regex`, das kostet nichts und schwankt nicht. Nur der Rest geht an ein Modell.
 
 ## Aktuell halten
 

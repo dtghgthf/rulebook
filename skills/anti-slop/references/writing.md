@@ -54,7 +54,7 @@ Do: "Halt" everywhere
 ```
 
 ### SLOP-TEXT-08 · Quiet formatting · SHOULD
-Sentence case. Bold at most once per paragraph. No emoji as bullets, no bold label with a colon in front of every list item, no one-sentence paragraphs as a style. Dashes sparingly, and not replaced by chains of commas.
+Sentence case. Bold at most once per paragraph. No emoji as bullets, no bold label with a colon in front of every list item, no one-sentence paragraphs as a style. No emoji at all unless the user uses them. Dashes sparingly, and not replaced by chains of commas.
 ```text
 Don't: "🚀 **Schnell:** Plane Deine Route In Sekunden"
 Do: "Die Route steht in wenigen Sekunden."
@@ -86,8 +86,57 @@ Do: "Außerdem merkt sich die App, wo es dir geschmeckt hat."
 ```
 
 ### SLOP-TEXT-12 · Read it once as a stranger · SHOULD
-Vary sentence length the way people speak. Cut the introduction that announces the text and the ending that repeats it. End with something usable: a step, a date, a question that needs an answer.
+Vary sentence length the way people speak, no strings of fragments ("Ein Klick. Ein Tag. Fertig."). Cut the introduction that announces the text and the ending that repeats it. End with something usable: a step, a date, a question that needs an answer.
 ```text
 Don't: "Zusammenfassend lässt sich sagen, dass gute Planung wichtig ist."
 Do: "Vor der ersten Fahrt: einmal eine kurze Strecke planen und die Notizen ausprobieren."
+```
+
+### SLOP-TEXT-13 · The first sentence already says something · MUST
+No rhetorical opening ("Kennst du das?", "Stell dir vor", "Hast du dich je gefragt"), no hook formula ("Niemand spricht darüber", "Die meisten machen das falsch"), no drum roll before the point ("Die Wahrheit ist:", "Das Problem?"). Start with a situation people recognise, or with the fact.
+```text
+Don't: "Kennst du das? Da steht dieses eine Fahrrad im Keller."
+Do: "Seit März steht das Rad mit plattem Reifen im Keller."
+```
+
+### SLOP-TEXT-14 · Sober instead of thrilled · MUST
+No "revolutionär", "einzigartig", "ultimativ", "Gamechanger", no "Wir freuen uns sehr", "Lass dich inspirieren", no "unlock", "elevate", "supercharge". Say what somebody gets.
+```text
+Don't: "Entdecke die revolutionäre Art, deine Route zu planen!"
+Do: "Neu: Du kannst Zwischenziele verschieben."
+```
+
+### SLOP-TEXT-15 · Take a position · SHOULD
+No stacked softeners ("kann unter Umständen in vielen Fällen"), no "Beide Ansätze haben Vor- und Nachteile" as an ending. Recommend something and say for whom it does not fit. Name real uncertainty once, clearly.
+```text
+Don't: "Welche Lösung passt, muss letztlich jeder für sich entscheiden."
+Do: "Nimm die Wallbox mit 11 kW. 22 kW lohnen sich nur, wenn dein Auto sie laden kann."
+```
+
+### SLOP-TEXT-16 · No calendar wisdom · MUST
+No coaching vocabulary ("deine Reise", "Potenzial entfalten", "Komfortzone", "beste Version deiner selbst") and no metaphor that explains nothing ("ein Leuchtturm in der Dunkelheit"). Turn the thought into something a person does.
+```text
+Don't: "Verlass deine Komfortzone und wachse über dich hinaus."
+Do: "Mach den Anruf, vor dem du dich seit zwei Wochen drückst."
+```
+
+### SLOP-TEXT-17 · No pop science, no blame, no cures · MUST
+For learning, motivation and health: no learning types, no left and right brain, no "10 % des Gehirns", no "21 Tage bis zur Gewohnheit", no dopamine as an explanation for everything. Lack of money, time or health is not a lack of will. Promise no healing, and say where professional help is the right way.
+```text
+Don't: "Du musst es nur wollen. In 21 Tagen ist die neue Gewohnheit fest verankert."
+Do: "Wenn du abends keine Zeit hast, reicht der Weg zur Arbeit für eine Lektion."
+```
+
+### SLOP-TEXT-18 · Keep what the title promises · MUST
+Title, first line, preview picture and store text describe what is really in it. Better a calm title that holds.
+```text
+Don't: "Dieser Trick verdoppelt deine Reichweite"
+Do: "Mit 110 statt 130 km/h kommst du weiter: unsere Messung auf der A57"
+```
+
+### SLOP-TEXT-19 · One detail from real life · SHOULD
+Posts, scripts and articles need at least one detail that only somebody who was there would know, from the world of the readers. Do not make it up: ask the user for it.
+```text
+Don't: "Viele Menschen kennen die Herausforderungen des Alltags."
+Do: ask "Was ist beim letzten Mal schiefgegangen?" and write about that
 ```
