@@ -1,7 +1,7 @@
 # API routes and server functions
 
 ### SEC-API-01 · Limit everything that costs something · MUST
-Search, login, uploads, e-mails, exports and anything that calls a paid service gets a limit per caller. Use the platform's firewall or a shared store. Counters in the memory of a serverless function do not work, because each instance counts for itself.
+Search, login, uploads, e-mails, exports and anything that calls a paid service gets a limit per caller. Use the platform's firewall or a shared store. Counters in the memory of a serverless function do not work, because each instance counts for itself. Know what your limiter counts: Vercel's firewall counts per region, so a distributed caller gets the limit several times over. A hard total needs one shared store.
 ```ts
 // Don't
 const hits = new Map<string, number>()

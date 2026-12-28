@@ -87,12 +87,12 @@ if (Uri.parse(url).let { it.scheme == "https" && it.host == "app.example.com" })
 ```
 
 ### SEC-MOBILE-09 · Proof of app origin is a signal, not a lock · SHOULD
-App Attest (Apple) and Play Integrity (Google) make it harder to imitate your app. Check the result on the server and combine it with limits and login. Plan for devices where it fails.
+App Attest (Apple) and Play Integrity (Google) make it harder to imitate your app. Your server checks the proof; the app never judges itself. Bind it to the request so it cannot be replayed (App Attest: one-time challenge from your server, Play Integrity: `requestHash`). Some devices cannot take part, so a missing proof means a small quota, not a locked door and never the full one. Combine it with limits and login, and measure without blocking first.
 ```ts
 // Don't
 if (req.headers.get('x-app') === 'ios') return unlimited(req)
 // Do
-const trusted = await verifyAttestation(req) // server-side
+const trusted = await verifyAttestation(req) // on the server, false if missing or replayed
 const quota = trusted ? 200 : 20
 ```
 
