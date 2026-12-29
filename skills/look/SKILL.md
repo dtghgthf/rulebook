@@ -11,6 +11,7 @@ Avoiding mistakes makes a screen correct, not beautiful. Looking good is a requi
 
 | The task | Open |
 |---|---|
+| New app, new direction, no style guide in the project | [style.md](references/style.md): the owner's taste |
 | Arranging a view, too full or too empty, no focus | [composition.md](references/composition.md) |
 | Palette, dark mode, typefaces, sizes | [colour-type.md](references/colour-type.md) |
 | Last ten percent: corners, alignment, states, movement, haptics | [detail.md](references/detail.md) |

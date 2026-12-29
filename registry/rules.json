@@ -373,7 +373,7 @@
   "LOOK-DET-04": {"sources": ["DETAILS"], "status": "verified", "effect": "untested", "script": false},
   "LOOK-MOVE-01": {"sources": ["HIG:motion", "M3E-TACTICS"], "status": "verified", "effect": "untested", "script": false},
   "LOOK-MOVE-02": {"sources": ["DETAILS", "M3E-TACTICS"], "status": "verified", "effect": "untested", "script": false},
-  "LOOK-MOVE-03": {"sources": ["HIG:motion"], "status": "verified", "effect": "untested", "script": false},
+  "LOOK-MOVE-03": {"sources": ["OWNER", "HIG:playing-haptics", "ANDROID-HAPTICS"], "status": "verified", "effect": "untested", "script": false},
   "LOOK-NAT-01": {"sources": ["HIG:branding", "ADA"], "status": "verified", "effect": "untested", "script": false},
   "LOOK-NAT-02": {"sources": ["PRACTICE"], "status": "unverified", "effect": "untested", "script": false},
   "LOOK-IOS-01": {"sources": ["HIG:materials"], "status": "verified", "effect": "untested", "script": false},
@@ -383,5 +383,11 @@
   "LOOK-AND-01": {"sources": ["M3E-RESEARCH", "M3E-STABLE"], "status": "verified", "effect": "untested", "script": false},
   "LOOK-AND-02": {"sources": ["M3E-TACTICS"], "status": "verified", "effect": "untested", "script": false},
   "LOOK-AND-03": {"sources": ["M3E-TACTICS"], "status": "verified", "effect": "untested", "script": false},
-  "LOOK-AND-04": {"sources": ["M3E-RESEARCH"], "status": "verified", "effect": "untested", "script": false}
+  "LOOK-AND-04": {"sources": ["M3E-RESEARCH"], "status": "verified", "effect": "untested", "script": false},
+  "LOOK-OWN-01": {"sources": ["OWNER"], "status": "verified", "effect": "untested", "script": false},
+  "LOOK-OWN-02": {"sources": ["OWNER"], "status": "verified", "effect": "untested", "script": false},
+  "LOOK-OWN-03": {"sources": ["OWNER"], "status": "verified", "effect": "untested", "script": false},
+  "LOOK-OWN-04": {"sources": ["OWNER"], "status": "verified", "effect": "untested", "script": false},
+  "LOOK-OWN-05": {"sources": ["OWNER"], "status": "verified", "effect": "untested", "script": false},
+  "LOOK-OWN-06": {"sources": ["OWNER"], "status": "verified", "effect": "untested", "script": false}
 }

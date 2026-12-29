@@ -83,5 +83,6 @@
   "HIG": {"title": "Apple Human Interface Guidelines: principles, branding, color, materials, layout, typography, motion", "version": "read 2026-12-29, pages changed up to 2026-09-09", "url": "https://developer.apple.com/design/human-interface-guidelines", "license": "", "read": "2026-12-29"},
   "ADA": {"title": "Apple Design Awards 2026", "version": "2026", "url": "https://developer.apple.com/design/awards/", "license": "", "read": "2026-12-29"},
   "APPLE-CONCENTRIC": {"title": "Apple documentation, ConcentricRectangle, seen as search extract", "version": "2026-12-29", "url": "https://developer.apple.com/documentation/swiftui/concentricrectangle", "license": "", "read": "2026-12-29"},
-  "DETAILS": {"title": "Jakub Krehel, Details that make interfaces feel better", "version": "2026-12-29", "url": "https://interfaces.dev/magazine/issues/details-that-make-interfaces-feel-better", "license": "", "read": "2026-12-29"}
+  "DETAILS": {"title": "Jakub Krehel, Details that make interfaces feel better", "version": "2026-12-29", "url": "https://interfaces.dev/magazine/issues/details-that-make-interfaces-feel-better", "license": "", "read": "2026-12-29"},
+  "ANDROID-HAPTICS": {"title": "Android documentation, HapticFeedbackType and haptics design principles, seen as search extract", "version": "2026-12-29", "url": "https://developer.android.com/reference/kotlin/androidx/compose/ui/hapticfeedback/HapticFeedbackType", "license": "", "read": "2026-12-29"}
 }

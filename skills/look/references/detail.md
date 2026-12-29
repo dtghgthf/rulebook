@@ -46,11 +46,24 @@ Don't: every list on every page fades in row by row
 Do: once, after the first finished trip, the stops light up along the route
 ```
 
-### LOOK-MOVE-03 · The hand feels it too · SHOULD
-On phones a light haptic signal at the moment something locks in, succeeds or fails, at the same time as the picture. Not on every tap.
+### LOOK-MOVE-03 · The hand feels it too · MUST
+Haptics are part of the design of every phone app. System controls bring theirs along; add your own only for the moments below, together with the picture and equally strong. Use a signal only for its documented meaning, always the same one for the same event. Not on ordinary taps, not in long lists, nothing that lasts. The app must work without it.
+
+| Moment | iOS | Android (Compose) |
+|---|---|---|
+| Saved, finished | `.success` | `Confirm` |
+| Refused, failed | `.error` | `Reject` |
+| Value moves on by one step | `.selection` | `SegmentTick` |
+| Pulled far enough, let go now | `.impact(weight: .light)` | `GestureThresholdActivate` |
+| Something locks into place | `.impact(flexibility: .rigid)` | `SegmentTick` |
+
 ```swift
 // Don't
 Button("Weiter") { UIImpactFeedbackGenerator(style: .heavy).impactOccurred(); next() }
 // Do
 .sensoryFeedback(.success, trigger: saved)
+```
+```kotlin
+// Do
+haptics.performHapticFeedback(HapticFeedbackType.Confirm) // val haptics = LocalHapticFeedback.current
 ```

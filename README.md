@@ -31,7 +31,7 @@ Danach gilt der Kern in jeder neuen Sitzung. Zum Ausprobieren ohne Installation:
 |---|---|
 | Security | da, Wirkung noch nicht gemessen |
 | UX/UI (Job der Ansicht, Aufbau, Bedienelemente, Formulare, Rückmeldung, Prüfen) | da, Wirkung noch nicht gemessen |
-| Aussehen (Aufbau, Farbe, Schrift, Feinschliff, nativ schön auf Apple und Android) | da, Wirkung noch nicht gemessen |
+| Aussehen (Eriks Stil, Aufbau, Farbe, Schrift, Feinschliff, Haptik, nativ schön auf Apple und Android) | da, Wirkung noch nicht gemessen |
 | Web (React, Next.js, Vite, CSS, Tempo, PWA, Barrierefreiheit) | da, Wirkung noch nicht gemessen |
 | Effizienz (schneller Code, günstige KI-Funktionen, sparsam arbeiten mit Claude Code) | da, Wirkung noch nicht gemessen |
 | Anti-Slop (Design, Texte, Bedienung, Code, Bilder, Video und Ton) | da, Wirkung noch nicht gemessen |
