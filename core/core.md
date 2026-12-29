@@ -25,7 +25,7 @@ These rules apply to all work in this project. The project's own CLAUDE.md wins 
 ## Working economically
 
 - CORE-12 Search first, then read only the relevant part of a file. Do not re-read unchanged files.
-- CORE-13 Filter long output (logs, tests, diffs) before reading it. Prefer a script to reading many files.
+- CORE-13 Filter long output (logs, tests, diffs) before reading it, but never shorten code you will edit. Prefer a script to reading many files.
 - CORE-14 Batch independent lookups. Stop researching once the question is answered.
 
 ## Before saying "done"
@@ -41,4 +41,5 @@ Load with the Skill tool when the task touches the topic. Each one points to det
 - `rulebook:security`: login, permissions, databases, API routes, user input, uploads, secrets, webhooks, personal data, mobile storage, LLM features.
 - `rulebook:ux`: before building or restructuring any view, form, flow, navigation, onboarding or settings, on every platform. Starts with the job of the view.
 - `rulebook:web`: anything that runs in a browser: React, Next.js, Vite, TypeScript, CSS, speed, PWA, accessibility. Also before upgrades.
+- `rulebook:efficiency`: slow code or much data, paid or limited APIs, any call to a model, high token use, setting up a project for Claude Code.
 - `rulebook:anti-slop`: new or restyled screens, pages and graphics, generated images, video and animation, any text people will read, larger code changes and reviews.

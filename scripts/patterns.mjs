@@ -287,4 +287,20 @@ export const PATTERNS = [
     bad: ['<img src="a.avif" loading="lazy" fetchpriority="high">', '<img fetchPriority="high" src="a.avif" loading="lazy" />'],
     good: ['<img src="a.avif" fetchpriority="high">', '<img src="a.avif" loading="lazy">'],
   },
+  {
+    rule: 'EFF-CODE-03',
+    files: CODE,
+    message: 'This copies the whole object or array on every step. Use Object.fromEntries, map or flatMap.',
+    find: /\.reduce(?:<[^>\n]*>)?\(\s*\(\s*(\w+)\b[^)]*\)\s*=>\s*\(?\s*[{[]\s*\.\.\.\1\b/g,
+    bad: ['rows.reduce((acc, r) => ({ ...acc, [r.id]: r }), {})', 'rows.reduce((all, r) => [...all, r.id], [])'],
+    good: ['rows.reduce((sum, r) => sum + r.price, 0)', 'setState((old) => ({ ...old, open: true }))', 'rows.reduce((best, r) => (r.v > best.v ? { ...r } : best))'],
+  },
+  {
+    rule: 'EFF-LLM-04',
+    files: CODE,
+    message: 'A changing value in the system prompt empties the prompt cache on every call. Move it into the last message.',
+    find: /\bsystem\s*[:=]\s*(?:`[^`]*\$\{\s*(?:new Date\b|Date\.now\b|(?:crypto\.)?randomUUID\b)|f["'][^"'\n]*\{\s*(?:datetime\b|date\.today\b|time\.time\b|uuid\b))/g,
+    bad: ['system: `Help. Now: ${new Date().toISOString()}`', 'system=f"Help. Now: {datetime.now()}"'],
+    good: ['system: `Help with ${TOPIC}`', 'content: `Now: ${new Date().toISOString()}`', 'system: [{ type: "text", text: RULES }]'],
+  },
 ]

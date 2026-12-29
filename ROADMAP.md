@@ -1,6 +1,6 @@
 # Roadmap
 
-Stand: 28.12.2026, Version 0.6.1
+Stand: 29.12.2026, Version 0.7.0
 
 | # | Schritt | Stand |
 |---|---|---|
@@ -10,11 +10,11 @@ Stand: 28.12.2026, Version 0.6.1
 | 4 | Wirkung messen, Regeln nachschärfen oder streichen | zurückgestellt, bis mehr Kapitel stehen |
 | 5 | Web | fertig, Wirkung noch nicht gemessen |
 | 6 | UX/UI (vorgezogen) | fertig, Wirkung noch nicht gemessen |
-| 7 | Supabase | **als Nächstes** |
-| 8 | Code Efficiency, auch Tokens in eigenen KI-Funktionen | geplant |
-| 9 | Android mit Material 3 Expressive | geplant |
-| 10 | iOS mit den Human Interface Guidelines | geplant |
-| 11 | Arbeitsweise | wird gemeinsam ausgearbeitet, Notizen unten |
+| 7 | Effizienz: Code, eigene KI-Funktionen, Arbeiten mit Claude Code | fertig, Wirkung noch nicht gemessen |
+| 8 | Android mit Material 3 Expressive | **als Nächstes** |
+| 9 | iOS mit den Human Interface Guidelines | geplant |
+| 10 | Arbeitsweise | wird gemeinsam ausgearbeitet, Notizen unten |
+| 11 | Supabase (ans Ende gestellt) | geplant |
 
 ## Stand der Messung (Schritt 4)
 
