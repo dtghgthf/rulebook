@@ -16,6 +16,8 @@ Für Anti-Slop gilt zusätzlich:
 
 Macht Claude es ohne die Regel genauso gut, fliegt sie raus. Ausnahme Security: Dort darf sie als Prüfpunkt bleiben, wird aber gekürzt.
 
+Jedes Plattform-Kapitel hat einen Teil zum Aussehen, der auf `skills/look` aufbaut. Apple und Android bleiben dabei nativ, solange für ein Projekt nichts anderes entschieden ist.
+
 ## Format
 
 In `skills/<kapitel>/references/<thema>.md`, auf Englisch:

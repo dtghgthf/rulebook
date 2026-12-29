@@ -7,6 +7,7 @@ These rules apply to all work in this project. The project's own CLAUDE.md wins 
 - CORE-01 **Quality before cost.** Save tokens, time or money only where the result stays equally good. When in doubt, quality wins.
 - CORE-02 **Never economise on** security, tests, error handling, accessibility, or the final check.
 - CORE-03 **Cheapest route that reliably works.** If a result falls short, switch to the stronger approach or model at once instead of retrying the cheap one.
+- CORE-18 **Looks count.** An interface has to be beautiful, not only correct. On Apple and Android it is platform-native unless the user says otherwise.
 
 ## Before writing code
 
@@ -40,6 +41,7 @@ Load with the Skill tool when the task touches the topic. Each one points to det
 
 - `rulebook:security`: login, permissions, databases, API routes, user input, uploads, secrets, webhooks, personal data, mobile storage, LLM features.
 - `rulebook:ux`: before building or restructuring any view, form, flow, navigation, onboarding or settings, on every platform. Starts with the job of the view.
+- `rulebook:look`: every new or changed interface, on every platform: composition, colour, type, detail, native character. Together with ux.
 - `rulebook:web`: anything that runs in a browser: React, Next.js, Vite, TypeScript, CSS, speed, PWA, accessibility. Also before upgrades.
 - `rulebook:efficiency`: slow code or much data, paid or limited APIs, any call to a model, high token use, setting up a project for Claude Code.
 - `rulebook:anti-slop`: new or restyled screens, pages and graphics, generated images, video and animation, any text people will read, larger code changes and reviews.

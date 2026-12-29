@@ -80,7 +80,7 @@ One radius scale, one border style, at most one shadow, and that for things that
 ```
 
 ### SLOP-DESIGN-11 · Movement answers or guides · MUST
-Movement shows what a person's action changed, or guides the eye once. Not every section fades up, not every card lifts, nothing bounces, nothing types itself. Respect reduced motion.
+Movement shows what a person's action changed, or guides the eye once. Not every section fades up, not every card lifts, nothing bounces for decoration, nothing types itself. The springs of the platform are fine. Respect reduced motion.
 ```css
 /* Don't */ .section { animation: fadeUp .6s both } .card:hover { transform: translateY(-4px) }
 /* Do */ @media (prefers-reduced-motion: no-preference) { dialog[open] { animation: open 200ms var(--ease) } }
@@ -101,7 +101,7 @@ Do: a plug next to the charging power, because people scan the list for it
 ```
 
 ### SLOP-DESIGN-14 · Native apps feel native · MUST
-On iOS and Android the platform's components, navigation, back gesture, text sizes and dark mode come first. The brand shows in colour, type, pictures and wording. A website rebuilt in an app window is slop, and so is an iOS app on Android.
+On iOS and Android the platform's components, navigation, back gesture, text sizes and dark mode come first. The brand shows in colour, type, pictures and wording. A website rebuilt in an app window is slop, and so is an iOS app on Android. What the platform's own guidelines prescribe is not slop there: system glass on Apple, springs, coloured containers and expressive shapes on Android. How native apps become beautiful is in `rulebook:look`.
 ```text
 Don't: own switch, own tab bar, web-style cards with hover effects
 Do: system list, system sheet, dynamic type; character through content and one accent colour

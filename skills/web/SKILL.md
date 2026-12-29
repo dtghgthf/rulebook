@@ -29,6 +29,7 @@ Login, headers, CSP and secrets are in `rulebook:security`. Look, wording and st
 - **WEB-04** **Real elements.** `<a href>` for going somewhere, `<button>` for doing something, `<label>` for every field, `<dialog>` for dialogs.
 - **WEB-05** **Measure, then speed up.** Find out what is slow before changing anything. Targets are in speed.md.
 - **WEB-06** **Phone first.** Look at 360 px width, with a touch screen, slow network and the keyboard open, before calling it done.
+- **WEB-07** **It has to look good.** Load `rulebook:look` for every visible change. The web has no fixed components, so palette, type, spacing and one own element are decided before the first page.
 
 ## Done means
 

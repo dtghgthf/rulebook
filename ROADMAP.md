@@ -1,6 +1,6 @@
 # Roadmap
 
-Stand: 29.12.2026, Version 0.7.0
+Stand: 29.12.2026, Version 0.8.0
 
 | # | Schritt | Stand |
 |---|---|---|
@@ -11,10 +11,11 @@ Stand: 29.12.2026, Version 0.7.0
 | 5 | Web | fertig, Wirkung noch nicht gemessen |
 | 6 | UX/UI (vorgezogen) | fertig, Wirkung noch nicht gemessen |
 | 7 | Effizienz: Code, eigene KI-Funktionen, Arbeiten mit Claude Code | fertig, Wirkung noch nicht gemessen |
-| 8 | Android mit Material 3 Expressive | **als Nächstes** |
-| 9 | iOS mit den Human Interface Guidelines | geplant |
-| 10 | Arbeitsweise | wird gemeinsam ausgearbeitet, Notizen unten |
-| 11 | Supabase (ans Ende gestellt) | geplant |
+| 8 | Aussehen (vorgezogen) | allgemeiner Teil fertig, eigener Stil in Arbeit |
+| 9 | Android mit Material 3 Expressive, Aussehen als fester Teil | **als Nächstes** |
+| 10 | iOS mit den Human Interface Guidelines, Aussehen als fester Teil | geplant |
+| 11 | Arbeitsweise | wird gemeinsam ausgearbeitet, Notizen unten |
+| 12 | Supabase (ans Ende gestellt) | geplant |
 
 ## Stand der Messung (Schritt 4)
 
