@@ -1,6 +1,6 @@
 # Roadmap
 
-Stand: 29.12.2026, Version 0.10.0
+Stand: 29.12.2026, Version 0.11.0
 
 | # | Schritt | Stand |
 |---|---|---|
@@ -13,8 +13,8 @@ Stand: 29.12.2026, Version 0.10.0
 | 7 | Effizienz: Code, eigene KI-Funktionen, Arbeiten mit Claude Code | fertig, Wirkung noch nicht gemessen |
 | 8 | Aussehen (vorgezogen) | fertig, Wirkung noch nicht gemessen |
 | 9 | Android mit Material 3 Expressive, Aussehen und Haptik eingebaut | fertig, Wirkung noch nicht gemessen |
-| 10 | iOS mit den Human Interface Guidelines, Aussehen und Haptik eingebaut | **als Nächstes** |
-| 11 | Arbeitsweise | wird gemeinsam ausgearbeitet, Notizen unten |
+| 10 | iOS mit den Human Interface Guidelines, Aussehen und Haptik eingebaut | fertig, Wirkung noch nicht gemessen |
+| 11 | Arbeitsweise | **als Nächstes**, wird gemeinsam ausgearbeitet, Notizen unten |
 | 12 | Supabase (ans Ende gestellt) | geplant |
 
 ## Stand der Messung (Schritt 4)

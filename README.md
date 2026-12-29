@@ -34,6 +34,7 @@ Danach gilt der Kern in jeder neuen Sitzung. Zum Ausprobieren ohne Installation:
 | Aussehen (Eriks Stil, Aufbau, Farbe, Schrift, Feinschliff, Haptik, nativ schön auf Apple und Android) | da, Wirkung noch nicht gemessen |
 | Web (React, Next.js, Vite, CSS, Tempo, PWA, Barrierefreiheit) | da, Wirkung noch nicht gemessen |
 | Effizienz (schneller Code, günstige KI-Funktionen, sparsam arbeiten mit Claude Code) | da, Wirkung noch nicht gemessen |
+| iOS, iPad und Mac (Human Interface Guidelines, Liquid Glass, SwiftUI, System, Projekt und App Store) | da, Wirkung noch nicht gemessen |
 | Android (Material 3 Expressive, Compose, System, Projekt und Google Play) | da, Wirkung noch nicht gemessen |
 | Anti-Slop (Design, Texte, Bedienung, Code, Bilder, Video und Ton) | da, Wirkung noch nicht gemessen |
 
