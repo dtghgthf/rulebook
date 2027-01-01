@@ -26,6 +26,7 @@ They show what he means by beautiful. They are examples of a way of thinking, ne
 | Noppe, training app built with these rules | leans towards it, "not the best yet" | neutral view, colour only where something grew today |
 | Hub, training view made of type (law: height is strength) | beautiful typeface, interesting idea, colours partly very good and partly not, "a bit too much at once". He would be content with it for now | the idea and the typeface carry it. Four full grounds and giant words at the same time were too much |
 | Saite, guitar tuner (law: two lines become one when the tone is right) | "Schön" | one ground, two colours that mix to a third, lines from hairline to medium because strings are like that, much space |
+| Fensterbank, watering app with list, form and settings (law: who is thirsty droops) | "actually quite pretty, yes" | two hues that trade places at night, flat drawings made from the data, calm rows |
 | Stein auf Stein, the same app without rules | liked less, although the model that compared them preferred it | many colours at once, cartoon figure, button shaped like a toy |
 
 Of six colour worlds on one view (evening sky, rain forest, brick, record sleeve, open-air pool, workbench) he liked all, and added that colour is not everything: typeface and idea decide.
