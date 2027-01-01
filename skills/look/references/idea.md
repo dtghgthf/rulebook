@@ -46,7 +46,7 @@ Do: "as a ruler", "as a departure board", "as one large figure that counts down"
 ```
 
 ### LOOK-IDEA-07 · One law for every state · MUST
-The strongest pages behave like a small world with one law, and every state follows from it. On fromanother.love sharp means "now" and blurred means "not now": the menu item under the pointer, the client at the centre of the wheel, the picture that is leaving, the text that arrives. Nothing needs a coloured box to be selected. Write the law in one sentence of cause and effect, then derive selected, waiting, running, done, loading and empty from it. A law belongs to one project. Blur as focus and height as strength are taken.
+The strongest pages behave like a small world with one law, and every state follows from it. On fromanother.love sharp means "now" and blurred means "not now": the menu item under the pointer, the client at the centre of the wheel, the picture that is leaving, the text that arrives. Nothing needs a coloured box to be selected. Write the law in one sentence of cause and effect, then derive selected, waiting, running, done, loading and empty from it. A law belongs to one project. Blur as focus, height as strength and two lines that become one are taken.
 ```text
 Don't: selected is blue, loading is a spinner, arriving slides in, done is a green tick
 Do: "Height is strength." The chosen row stands tall, the others are pressed flat, the figure sinks with the push-up, grows while you rest, and stands highest on the best day

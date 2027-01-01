@@ -24,6 +24,7 @@ They show what he means by beautiful. They are examples of a way of thinking, ne
 | Things 3, Flighty | right direction, not more | Things looks older to him, neither site convinces him |
 | Tide Guide, Playdate site | not really his | |
 | Noppe, training app built with these rules | leans towards it, "not the best yet" | neutral view, colour only where something grew today |
+| Hub, training view made of type (law: height is strength) | beautiful typeface, interesting idea, colours partly very good and partly not, "a bit too much at once". He would be content with it for now | the idea and the typeface carry it. Four full grounds and giant words at the same time were too much |
 | Stein auf Stein, the same app without rules | liked less, although the model that compared them preferred it | many colours at once, cartoon figure, button shaped like a toy |
 
 Of six colour worlds on one view (evening sky, rain forest, brick, record sleeve, open-air pool, workbench) he liked all, and added that colour is not everything: typeface and idea decide.
@@ -54,7 +55,7 @@ Do: system throughout, and one thing of its own: the figure that becomes the rou
 ```
 
 ### LOOK-OWN-09 · One thing speaks · MUST
-What all his favourites share. Per view one element may be loud: a picture, a figure, a drawing, a coloured ground. It is large enough to carry the view alone. Everything else is small, still and neutral beside it. Count the things that want attention. With two, one has to go. The other mistake is as common: everything is quiet, and the one thing is too weak to speak, for example a thin outline drawing among grey boxes.
+What all his favourites share. Per view one element may be loud: a picture, a figure, a drawing, a coloured ground. It is large enough to carry the view alone. Everything else is small, still and neutral beside it. Count the things that want attention. With two, one has to go. An own idea does not excuse fullness: when the type is the picture, ground, movement and labels step back. The other mistake is as common: everything is quiet, and the one thing is too weak to speak, for example a thin outline drawing among grey boxes.
 ```text
 Don't: yellow button, red figure, seven coloured bricks and a green ground in one view
 Don't: a thin drawing, two chips, three hints and three black buttons, all about equally important
@@ -62,7 +63,7 @@ Do: the figure alone on a full ground in the colour of the exercise, one number,
 ```
 
 ### LOOK-OWN-04 · Colour: few or everywhere, never many · SHOULD
-Two ways both suit him. Either a neutral body with a few pure spots that have a meaning: Linear, Raycast, Ableton and the OP-1 have 0 to 4 percent of saturated area (measured). Or the whole ground in one colour with type in a single light tone, and another colour for the next section: fromanother.love. What he likes less is many colours next to each other. On Android the tonal containers of Material may be used in addition.
+Two ways both suit him. Either a neutral body with a few pure spots that have a meaning: Linear, Raycast, Ableton and the OP-1 have 0 to 4 percent of saturated area (measured). Or the whole ground in one colour with type in a single light tone, and another colour for the next section: fromanother.love. What he likes less is many colours next to each other, and that includes several full grounds stacked in one view: one ground per view, the next colour comes with the next view. On Android the tonal containers of Material may be used in addition.
 ```text
 Don't: pastel cards below each other, seven colours in one list
 Do: a neutral view with one signal colour, or one colour to all four edges
