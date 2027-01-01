@@ -2,7 +2,7 @@
 
 Asked on 2026-12-29 and 2027-01-01. Applies to every project without a style of its own. A project's own style guide wins.
 
-In short: objects like those of Dieter Rams and Teenage Engineering, interfaces like Ableton, Linear and Raycast. Quiet, exact, nearly colourless, and then one thing you did not expect.
+In short: one thing speaks, and everything around it is silent and exact. That holds for a grey radio by Rams as well as for a page that is red from edge to edge. How much colour there is decides nothing.
 
 ### LOOK-OWN-07 · His references, with his verdict · MUST
 They show what he means by beautiful. They are examples of a way of thinking, never templates: no layout, palette, drawing or device of theirs is rebuilt. Ask of each: what did they think, and what would the same thought be here?
@@ -17,11 +17,14 @@ They show what he means by beautiful. They are examples of a way of thinking, ne
 | Raycast, app and site | beautiful and clean | technical drawings with one lit part |
 | Analogue | great | the object itself, photographed like in a film, few words |
 | Rauno Freiberg | beautiful, interesting | small interactions. Negative: the page is only a grid |
+| fromanother.love | "wonderful web design" | one moving picture of light fills the page, in front of it still type and much space |
 | Apple Weather, ChatGPT on the iPhone | beautiful, native | the system fully used, plus one own thing |
 | Teenage Engineering, the website | partly | negative: the menu is hard to use |
 | (Not Boring) Camera | cool, not quite his | 3D devices on screen are not his direction |
 | Things 3, Flighty | right direction, not more | Things looks older to him, neither site convinces him |
 | Tide Guide, Playdate site | not really his | |
+| Noppe, training app built with these rules | leans towards it, "not the best yet" | neutral view, colour only where something grew today |
+| Stein auf Stein, the same app without rules | liked less, although the model that compared them preferred it | many colours at once, cartoon figure, button shaped like a toy |
 
 ```text
 Don't: a near-black page with hairlines and FIG_03 labels, because Linear and Raycast have them
@@ -29,7 +32,7 @@ Do: ask which drawing explains this app the way the charger explains "batteries 
 ```
 
 ### LOOK-OWN-08 · What he rejected as slop · MUST
-Designs of ours, 2027-01-01, in his words "way too much AI slop": glass sheets as decoration, glowing water, glossy 3D beads, huge rounded pastel cards, gradient buttons, a poster instead of an app, flat infographics with thin lines and small text. Do not offer variations of them.
+Designs of ours, 2027-01-01, in his words "way too much AI slop": glass sheets as decoration, glowing water, glossy 3D beads, huge rounded pastel cards, gradient buttons, a poster instead of an app, flat infographics with thin lines and small text. Do not offer variations of them. Glow as such is not the reason: fromanother.love is full of it. There the light is the picture, a single one, soft, with grain, and nothing else competes. In ours it was applied to cards, buttons and beads.
 ```text
 Don't: "the same, but more subtle"
 Do: start again at LOOK-IDEA-01
@@ -49,11 +52,19 @@ Don't: ten small deviations from the system
 Do: system throughout, and one thing of its own: the figure that becomes the route when tapped
 ```
 
-### LOOK-OWN-04 · Neutral body, few pure colours · SHOULD
-He asked for medium colour. His references show what he means by it: in the interfaces of Linear, Raycast, Ableton and on the OP-1, 0 to 4 percent of the area is saturated (measured). These spots are pure and have a meaning. More colour comes from a photo, a map, a cover or one single flat area, not from tinted boxes. On Android the tonal containers of Material may be used in addition.
+### LOOK-OWN-09 · One thing speaks · MUST
+What all his favourites share. Per view one element may be loud: a picture, a figure, a drawing, a coloured ground. It is large enough to carry the view alone. Everything else is small, still and neutral beside it. Count the things that want attention. With two, one has to go. The other mistake is as common: everything is quiet, and the one thing is too weak to speak, for example a thin outline drawing among grey boxes.
 ```text
-Don't: pastel cards below each other, or a gradient to liven things up
-Do: neutral view, one signal colour that means "now", and the map brings the rest
+Don't: yellow button, red figure, seven coloured bricks and a green ground in one view
+Don't: a thin drawing, two chips, three hints and three black buttons, all about equally important
+Do: the figure alone on a full ground in the colour of the exercise, one number, one button
+```
+
+### LOOK-OWN-04 · Colour: few or everywhere, never many · SHOULD
+Two ways both suit him. Either a neutral body with a few pure spots that have a meaning: Linear, Raycast, Ableton and the OP-1 have 0 to 4 percent of saturated area (measured). Or the whole ground in one colour with type in a single light tone, and another colour for the next section: fromanother.love. What he likes less is many colours next to each other. On Android the tonal containers of Material may be used in addition.
+```text
+Don't: pastel cards below each other, seven colours in one list
+Do: a neutral view with one signal colour, or one colour to all four edges
 ```
 
 ### LOOK-OWN-05 · Movement felt more than seen · SHOULD

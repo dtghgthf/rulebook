@@ -1,6 +1,6 @@
 # Roadmap
 
-Stand: 01.01.2027, Version 0.12.1
+Stand: 01.01.2027, Version 0.13.0
 
 | # | Schritt | Stand |
 |---|---|---|
@@ -44,6 +44,13 @@ iOS, Android, Aussehen und Effizienz, ein Lauf am 01.01.2027 mit Version 0.11.1,
 | langsamer Export | 5 von 5 | 5 von 5 | keiner |
 
 Kosten mit Regeln zwei- bis dreimal so hoch, beim Export 1,5-mal. Alle Kriterien erfüllt und trotzdem nicht schön: Erik hat das Schwimm-Ergebnis abgelehnt. Kriterien messen Schönheit nicht, darüber entscheidet er. Daraus entstand das neue Kapitel Aussehen mit der Idee am Anfang.
+
+Ganze App, Erik hat sie am 01.01.2027 selbst mit und ohne Regelwerk bauen lassen (Trainings-App, ein Lauf je Seite):
+
+- mit Regeln solider: Abenderinnerung wie verlangt, öffnet ohne Netz, für Vercel vorbereitet
+- ohne Regeln besser: große Figur, vorgemachtes Aufwärmen, Kurve für den Fortschritt, sinnvollere Steigerung
+- Aussehen: Erik tendiert zu der mit Regeln, „noch nicht das beste“. Claude hatte die andere vorgezogen. Das Urteil eines Modells zählt hier also nicht
+- mit Regeln rund 21 statt 13 Minuten
 
 Zum ersten Lauf: Die Aufgaben sind zu leicht und zu genau beschrieben, um den Nutzen der Regeln zu zeigen. Ein Durchgang ist außerdem zu wenig, deshalb steht `effect` überall noch auf `untested`. Nächster Schritt: schwerere Aufgaben, so knapp formuliert wie im Alltag und mit vorhandenem Code. Danach kürzen, was nichts bringt.
 

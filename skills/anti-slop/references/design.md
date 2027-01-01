@@ -31,6 +31,7 @@ Everybody recognises these: indigo-to-violet gradients, gradient text, coloured 
 /* Don't */ h1 { background: linear-gradient(90deg, #6366f1, #a855f7); -webkit-background-clip: text; color: transparent }
 /* Do */ h1 { color: var(--ink) }
 ```
+Light or blur as the single picture of a view, with a reason from the subject, is not meant here: LOOK-BUILD-10.
 
 ### SLOP-DESIGN-05 · Second-wave looks need a reason from the subject · MUST
 These are what models reach for once purple is forbidden. Each is legitimate if the subject carries it, and a default if it does not:

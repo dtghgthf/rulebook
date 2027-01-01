@@ -49,7 +49,7 @@ Do: the charging plug in outline, seen at the same angle as all the others, only
 ```
 
 ### LOOK-BUILD-07 · Depth means order · MUST
-In front is what can be used now. Push the rest back: darker, a little blurred, cropped by the edge, faded out at the bottom. Light falls from one side only, as a change of a few percent over a large surface. Shine, glow and glass that explain no order are effects.
+In front is what can be used now. Push the rest back: darker, a little blurred, cropped by the edge, faded out at the bottom. Light falls from one side only, as a change of a few percent over a large surface. Shine, glow and glass on controls and cards are effects. Light as the one picture of the view is something else, see LOOK-BUILD-10.
 ```css
 /* Don't */ .card { box-shadow: 0 0 60px var(--accent); background: linear-gradient(135deg, #7dd3fc, #c4b5fd) }
 /* Do */ .preview { mask-image: linear-gradient(#000 70%, transparent) } dialog::backdrop { background: rgb(0 0 0 / .5) }
@@ -72,4 +72,11 @@ For Rams, care down to the last detail is respect for the person using it. Last 
 ```text
 Don't: gaps of 11, 12 and 14 px next to each other, two icon sets, "Start" next to "Jetzt losfahren!"
 Do: each value comes from the limits in LOOK-IDEA-05, or there is a reason for the exception
+```
+
+### LOOK-BUILD-10 · A living picture behind still type · SHOULD
+For start pages, first starts and great moments, not for working views. One slowly moving picture fills the area, the type in front of it stands still. On fromanother.love it is light, because the studio does not want to be pinned down. It is made of layered videos with a little grain, and its colour changes with each section. New text comes out of the blur, nothing slides or snaps. Take the subject's own picture: water, a route at night, the sound of a track. Do better than the model in one point: its cream text becomes hard to read over pale spots, and its labels are tiny. Keep the area behind text calm and check the contrast at the brightest moment. With reduced motion a still of it, on a slow connection too.
+```css
+/* Don't */ .hero { background: linear-gradient(120deg, #6366f1, #ec4899); animation: shift 4s infinite }
+/* Do */ .hero video { position: fixed; inset: 0; width: 100%; height: 100%; object-fit: cover } .line { transition: filter .6s, opacity .6s; @starting-style { filter: blur(12px); opacity: 0 } }
 ```
