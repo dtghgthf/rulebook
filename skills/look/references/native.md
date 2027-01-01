@@ -16,6 +16,44 @@ Don't: the same screenshot for both stores
 Do: two screens, one idea: the route as a line, on iOS below glass, on Android in a filled container
 ```
 
+### LOOK-NAT-03 · Translate the law, not the look · MUST
+An own idea (LOOK-IDEA-07) survives on a platform when the law moves into the content and everything around it is the system's. Write down for each part which means the platform has for it, before the first view. Two platforms, one law, two translations.
+
+| Part of the idea | Apple | Android |
+|---|---|---|
+| Drawing that carries the state | `Canvas`, or `Shape` when parts are tapped or animated | `Canvas`, `drawWithCache` for fixed paths |
+| Row with the state in it | `List` row, drawing as leading image | segmented `ListItem`, drawing as leading content |
+| Form, settings | `Form` in a sheet or view | list items, text fields and switches of Material |
+| Colour of the project | content and one main action | all roles of an own scheme |
+| Typeface | headlines at most, text in the system font | own face in the type scale is fine |
+| Symbols | SF Symbols, own drawings only in the content | Material Symbols, own drawings only in the content |
+| Movement of the law | spring on the value, interruptible | `motionScheme`, spatial for position and shape |
+
+```text
+Don't: rebuild the web version pixel by pixel, with its own tab bar, switch and buttons
+Do: system list, system sheet, system switch, and in every row the plant that droops
+```
+
+### LOOK-NAT-04 · A drawing is a view with a duty · MUST
+What is drawn in a canvas has no parts for VoiceOver or TalkBack and no taps. So the drawing gets one sentence with its state, or is hidden when the text beside it says the same. It takes its colours from light and dark, grows with the text size where it belongs to a row, and stands still with reduced motion, in its final state.
+```swift
+// Don't
+Canvas { context, size in draw(plant, in: context, size) }
+// Do
+Canvas { context, size in draw(plant, in: context, size) }.accessibilityLabel("Einblatt, lässt die Blätter hängen")
+```
+```kotlin
+// Do
+Canvas(Modifier.size(60.dp, 78.dp).semantics { contentDescription = "Einblatt, lässt die Blätter hängen" }) { drawPlant(plant) }
+```
+
+### LOOK-NAT-05 · See it on the device · MUST
+Native code that nobody has looked at is a draft. Build, start, take pictures: main view, a form, settings, each in light and dark, once with the largest text. Look at them next to a system app, fix, look again. Where that is impossible (no Mac, no emulator), say so clearly and do not call the view finished.
+```text
+Don't: "The screen is done", written without a build
+Do: "Built and looked at on iPhone in light, dark and the largest text. The row wrapped at the largest text, fixed."
+```
+
 ## Apple
 
 ### LOOK-IOS-01 · Glass belongs to the controls · MUST
@@ -44,6 +82,13 @@ Text("42").font(.system(size: 72))
 // Do
 @ScaledMetric(relativeTo: .largeTitle) var size = 72
 Text("42").font(.system(size: size, weight: .semibold, design: .rounded)).monospacedDigit()
+```
+
+### LOOK-IOS-05 · The icon is the law in one picture · SHOULD
+One filled shape that shows the idea, on a plain ground in the colour of the project, recognisable at the size of a notification. The same elements in default, dark, clear and tinted, only calmer. Fine lines and sharp points disappear when small. How to build it: IOS-UI-14.
+```text
+Don't: a thin outlined leaf, three drops and the letter F
+Do: one drooping leaf over the edge of a pot, two layers, rose ground by day, deep green in the dark version
 ```
 
 ### LOOK-IOS-04 · Corners follow the device · SHOULD
@@ -87,4 +132,13 @@ In the same studies, results got worse as soon as habits were broken: a playlist
 ```text
 Don't: replace the list of stops by a cloud of shapes
 Do: the list stays, the chosen stop grows and changes its shape
+```
+
+### LOOK-AND-05 · Own colours or the wallpaper's, decided once · MUST
+Dynamic colour takes the scheme from the wallpaper (Android 12 and later) and replaces the palette of the project. If the colours carry the idea, use an own scheme with all roles, light and dark. If they do not, take dynamic colour with the own scheme as fallback. Drawings keep their own colours in both cases and are checked against light, dark and two very different wallpapers.
+```kotlin
+// Don't
+val scheme = dynamicLightColorScheme(context) // rose and green of the project are gone
+// Do
+val scheme = if (isSystemInDarkTheme()) SillDark else SillLight // all roles set, drawings use the same values
 ```
