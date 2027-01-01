@@ -1,6 +1,6 @@
 # Roadmap
 
-Stand: 01.01.2027, Version 0.14.0
+Stand: 01.01.2027, Version 0.15.0
 
 | # | Schritt | Stand |
 |---|---|---|
@@ -11,7 +11,7 @@ Stand: 01.01.2027, Version 0.14.0
 | 5 | Web | fertig, Wirkung noch nicht gemessen |
 | 6 | UX/UI (vorgezogen) | fertig, Wirkung noch nicht gemessen |
 | 7 | Effizienz: Code, eigene KI-Funktionen, Arbeiten mit Claude Code | fertig, Wirkung noch nicht gemessen |
-| 8 | Aussehen (vorgezogen) | nach Eriks Vorbildern neu gebaut, **wartet auf eine echte Ansicht, die er schön findet** |
+| 8 | Aussehen (vorgezogen) | Farbe, Schrift und Idee nach Eriks Vorbildern, **wartet auf sein Urteil zur Ansicht „Hub“** |
 | 9 | Android mit Material 3 Expressive, Aussehen und Haptik eingebaut | fertig, Wirkung noch nicht gemessen |
 | 10 | iOS mit den Human Interface Guidelines, Aussehen und Haptik eingebaut | fertig, Wirkung noch nicht gemessen |
 | 11 | Arbeitsweise | **als Nächstes**, wird gemeinsam ausgearbeitet, Notizen unten |

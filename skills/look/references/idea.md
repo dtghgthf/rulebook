@@ -44,3 +44,17 @@ When showing directions, each one starts from a different sentence. Three skins 
 Don't: the same start view in blue, dark and pastel
 Do: "as a ruler", "as a departure board", "as one large figure that counts down", one line each on why
 ```
+
+### LOOK-IDEA-07 · One law for every state · MUST
+The strongest pages behave like a small world with one law, and every state follows from it. On fromanother.love sharp means "now" and blurred means "not now": the menu item under the pointer, the client at the centre of the wheel, the picture that is leaving, the text that arrives. Nothing needs a coloured box to be selected. Write the law in one sentence of cause and effect, then derive selected, waiting, running, done, loading and empty from it. A law belongs to one project. Blur as focus and height as strength are taken.
+```text
+Don't: selected is blue, loading is a spinner, arriving slides in, done is a green tick
+Do: "Height is strength." The chosen row stands tall, the others are pressed flat, the figure sinks with the push-up, grows while you rest, and stands highest on the best day
+```
+
+### LOOK-IDEA-08 · Worth telling somebody · MUST
+The bar for a page with an own look: the visitor should still think of it hours later. Before building, write the sentence he would tell a friend ("the number does the push-ups with you"). If it needs "modern" or "beautiful", there is nothing to tell yet. People remember the strongest moment and the end, and annoyance even better than joy. So design one peak and the last view with the most care, and take out what annoys. It is earned by the page itself, never by notifications, streaks or a window that holds people back.
+```text
+Don't: twelve small effects, and at the end "Danke!"
+Do: one moment nobody has seen before, and an end that shows what was achieved
+```

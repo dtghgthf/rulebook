@@ -130,5 +130,9 @@
   "RAUNO-DEPTH": {"title": "Rauno Freiberg, Designing Depth", "version": "2027-01-01", "url": "https://rauno.me/craft/depth", "license": "", "read": "2027-01-01"},
   "SITE-FROMANOTHER": {"title": "fromanother.love, start page, looked at in six positions", "version": "2027-01-01", "url": "https://www.fromanother.love/", "license": "", "read": "2027-01-01"},
   "FROMANOTHER-CASE": {"title": "Awwwards, Designing for an identity that shapeshifts, by the studio itself", "version": "copy of 2026-12-31", "url": "https://www.awwwards.com/designing-for-an-identity-that-shapeshifts.html", "license": "", "read": "2027-01-01"},
-  "HUE-SHIFT": {"title": "Design Axioms, Color: Hue Shifting", "version": "copy of 2027-01-01, no version given", "url": "https://design-axioms.github.io/color/concepts/hue-shifting.html", "license": "", "read": "2027-01-01"}
+  "HUE-SHIFT": {"title": "Design Axioms, Color: Hue Shifting", "version": "copy of 2027-01-01, no version given", "url": "https://design-axioms.github.io/color/concepts/hue-shifting.html", "license": "", "read": "2027-01-01"},
+  "SHOTS-FROMANOTHER": {"title": "fromanother.love, five screenshots by the owner: work, team, clients, menu, menu with pointer", "version": "2027-01-01", "url": "https://www.fromanother.love/", "license": "", "read": "2027-01-01"},
+  "NNG-PEAKEND": {"title": "Nielsen Norman Group, The Peak-End Rule, Lexie Kane", "version": "2018-12-30", "url": "https://www.nngroup.com/articles/peak-end-rule/", "license": "", "read": "2027-01-01"},
+  "MUZLI-FONTS": {"title": "Muzli, font pairings 2026, crawl of 2,190 gallery sites", "version": "crawl up to 2026-10-20", "url": "https://muz.li/blog/font-pairings-2026/", "license": "", "read": "2027-01-01"},
+  "GSANS-FLEX": {"title": "Google Sans Flex, font file and licence from Fontsource", "version": "npm package of 2027-01-01", "url": "https://github.com/googlefonts/googlesans-flex", "license": "OFL-1.1", "read": "2027-01-01"}
 }

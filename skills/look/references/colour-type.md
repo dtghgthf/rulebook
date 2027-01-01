@@ -50,7 +50,7 @@ Lighter steps made by lightness alone look flat. Let the hue drift to a neighbou
 ```
 
 ### LOOK-TYPE-01 · One typeface used boldly · MUST
-One family for everything, or a second one with character only for headings and large figures. Mixed typefaces make an app look careless. Interest comes from extreme differences in size and weight, not from a further font. No light weights for small text.
+One family for everything, or a second one with character only for headings and large figures. Mixed typefaces make an app look careless. A small second voice is allowed when it has one job, like the tiny italic labels beside the huge grotesque on fromanother.love. Interest comes from extreme differences in size and weight, not from a further font: there the large words are five to thirteen times the small text (measured). No light weights for small text.
 ```css
 /* Don't */ h1 { font-family: Playfair } h2 { font-family: Poppins } p { font-family: Inter }
 /* Do */ .figure { font-size: 72px; font-weight: 650; letter-spacing: -.02em } p { font-size: 17px; font-weight: 400 }
@@ -68,4 +68,18 @@ Large text tighter (line height 1.05 to 1.15), body text looser (1.4 to 1.6). He
 ```css
 /* Don't */ h1 { line-height: 1.5 }
 /* Do */ h1 { line-height: 1.1; text-wrap: balance } p { line-height: 1.5; text-wrap: pretty }
+```
+
+### LOOK-TYPE-04 · Choose the typeface by its letters · MUST
+On a page that is mostly type, the typeface is the picture. Set the real words and figures of the project in three or more candidates at real size and compare the letters that occur: the 1 and 2 of a counter, the Ü in the title. Write down why this one. Inter is the default of many tools and stands on 13 percent of 2,190 gallery sites, so it needs a reason. Two thirds of the headline faces there are paid or custom; free ones with character are on Google Fonts, Fontsource and Fontshare. Check the licence, serve the file yourself, only with the characters and axes in use. On Apple and Android the system typeface comes first.
+```text
+Don't: Inter for everything, or a fashionable serif in italics for one word of the headline
+Do: "Google Sans Flex, because its width runs from 25 to 151: the 2 stays beautiful tall and flat"
+```
+
+### LOOK-TYPE-05 · Type can act · SHOULD
+Letters may carry the idea instead of decorating it: variable axes change width and weight with a value, words fill their box, letters turn light where a picture passes behind them. Change the axis, do not squeeze the glyph, so that the strokes stay right; more than a third of extra stretch shows. Align the ink, not the advance width: large letters stand visibly off the margin otherwise. Movement follows a real rhythm, the word stays available as text, and with reduced motion it stands still.
+```css
+/* Don't */ .count { transform: scaleY(.4) }
+/* Do */ .count { font-size: var(--fits-height); font-variation-settings: "wdth" var(--fits-width) }
 ```

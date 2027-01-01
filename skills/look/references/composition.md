@@ -59,3 +59,11 @@ Order comes from a grid, interest from the places where it changes. After two or
 /* Don't */ .page { grid-template-columns: repeat(3, 1fr) } /* twelve equal tiles */
 /* Do */ .page { grid-template-columns: repeat(3, 1fr) } .main { grid-column: 1 / -1 } .drawing { grid-column: span 2 }
 ```
+
+### LOOK-COMP-09 · Let things touch · SHOULD
+On large screens tension comes from elements that meet. A title runs across the edge of a picture and changes its colour exactly there, two pictures stand diagonally, an enormous figure in one corner answers three short lines in the other. Around it stays empty. One such meeting per view, and it stays readable: check the text on both sides of the edge.
+```html
+<!-- Don't --> <div class="grid-2"><h2>Werkstatt</h2><img src="werkstatt.avif" alt="…"></div>
+<!-- Do --> <div class="stage"><img src="werkstatt.avif" alt="…"><h2>Werkstatt</h2><h2 class="inside" aria-hidden="true">Werkstatt</h2></div>
+<style>.stage > * { grid-area: 1 / 1 } .inside { color: var(--light); clip-path: inset(0 0 0 var(--edge)) }</style>
+```

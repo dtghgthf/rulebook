@@ -17,7 +17,7 @@ They show what he means by beautiful. They are examples of a way of thinking, ne
 | Raycast, app and site | beautiful and clean | technical drawings with one lit part |
 | Analogue | great | the object itself, photographed like in a film, few words |
 | Rauno Freiberg | beautiful, interesting | small interactions. Negative: the page is only a grid |
-| fromanother.love | "wonderful web design" | one moving picture of light fills the page, in front of it still type and much space |
+| fromanother.love | "wonderful web design", beautiful typefaces, interesting and innovative. Not to be copied, not to appear in every project | one law for every state (sharp is now), one moving picture, huge still type, elements that meet |
 | Apple Weather, ChatGPT on the iPhone | beautiful, native | the system fully used, plus one own thing |
 | Teenage Engineering, the website | partly | negative: the menu is hard to use |
 | (Not Boring) Camera | cool, not quite his | 3D devices on screen are not his direction |
@@ -26,6 +26,7 @@ They show what he means by beautiful. They are examples of a way of thinking, ne
 | Noppe, training app built with these rules | leans towards it, "not the best yet" | neutral view, colour only where something grew today |
 | Stein auf Stein, the same app without rules | liked less, although the model that compared them preferred it | many colours at once, cartoon figure, button shaped like a toy |
 
+Of six colour worlds on one view (evening sky, rain forest, brick, record sleeve, open-air pool, workbench) he liked all, and added that colour is not everything: typeface and idea decide.
 ```text
 Don't: a near-black page with hairlines and FIG_03 labels, because Linear and Raycast have them
 Do: ask which drawing explains this app the way the charger explains "batteries included"
