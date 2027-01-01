@@ -67,6 +67,7 @@
   th, td { padding: .5rem .75rem .5rem 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; font-weight: 400 }
   thead th { color: var(--quiet); font-size: .875rem }
   td { width: 7.5rem; white-space: nowrap }
+  th small { display: block; font-size: .875rem; color: var(--quiet) }
   .yes { color: var(--yes) } .no { color: var(--no) }
   dialog { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: var(--ground); color: var(--ink) }
   dialog[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) }
@@ -186,11 +187,11 @@ $('#big').onclose = () => $('#big .view').replaceChildren()
 
 function verdict(g) {
   if (!g) return el('td', { className: 'quiet', textContent: 'entfällt' })
-  return el('td', { className: g.passed ? 'yes' : 'no', title: g.why }, g.passed ? '✓ erfüllt' : '✗ verfehlt', g.byHand ? el('small', { textContent: ` ${g.why}` }) : '')
+  return el('td', { className: g.passed ? 'yes' : 'no', title: g.why }, g.passed ? '✓ erfüllt' : '✗ verfehlt')
 }
 const tableOf = (rows) => el('table', {},
   el('thead', {}, el('tr', {}, ...['Kriterium', 'Mit', 'Ohne'].map((t) => el('th', { scope: 'col', textContent: t })))),
-  el('tbody', {}, ...rows.map((r) => el('tr', {}, el('th', { scope: 'row', textContent: r.title, title: r.rule }), verdict(r.a), verdict(r.b)))))
+  el('tbody', {}, ...rows.map((r) => el('tr', {}, el('th', { scope: 'row', title: r.rule }, r.title, ...[['Mit', r.a], ['Ohne', r.b]].filter(([, g]) => g?.byHand).map(([side, g]) => el('small', { textContent: `${side}: ${g.why}` }))), verdict(r.a), verdict(r.b)))))
 
 function kindOf(c) {
   const answers = SIDES.flatMap(([k]) => c[k].map((r) => r.answer)).filter(Boolean)
