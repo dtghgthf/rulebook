@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { test } from 'node:test'
 import { fileURLToPath } from 'node:url'
-import { checkText } from '../scripts/check.mjs'
+import { afterEdit, grouped, checkText } from '../scripts/check.mjs'
 import { PATTERNS } from '../scripts/patterns.mjs'
 
 const NAMES = ['x.ts', 'x.tsx', 'x.py', 'x.sql', 'x.swift', 'x.kt', 'Info.plist', 'AndroidManifest.xml', '.env']
@@ -52,4 +52,19 @@ test('command line: exit code 1 on findings, skips node_modules', () => {
   assert.equal(run([dir]).status, 0)
   writeFileSync(join(dir, 'a.ts'), 'eval(x)')
   assert.equal(run([dir]).status, 1)
+})
+
+test('after an edit, outdated names count only in new lines, security everywhere', () => {
+  const file = 'Text("a").foregroundColor(.red)\nUserDefaults.standard.set(t, forKey: "refreshToken")\nText("b").foregroundColor(.blue)\n'
+  const all = checkText('V.swift', file)
+  const rules = (added) => afterEdit(all, added).map((f) => `${f.line} ${f.rule}`)
+  assert.deepEqual(rules('let x = 1'), ['2 SEC-MOBILE-02'])
+  assert.deepEqual(rules('Text("b").foregroundColor(.blue)'), ['2 SEC-MOBILE-02', '3 IOS-SW-09'])
+  assert.deepEqual(rules(undefined), ['1 IOS-SW-09', '2 SEC-MOBILE-02', '3 IOS-SW-09'])
+})
+
+test('equal findings share one line', () => {
+  const found = checkText('V.swift', 'Text("a").foregroundColor(.red)\n'.repeat(12))
+  assert.equal(grouped(found).length, 1)
+  assert.match(grouped(found)[0], /^V\.swift:1, 2, .* and 2 more  IOS-SW-09 /)
 })

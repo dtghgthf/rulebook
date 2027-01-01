@@ -23,7 +23,7 @@ export function checkText(path, text) {
     const places = p.scan ? p.scan(text) : [...text.matchAll(p.find)].filter((m) => !p.test || p.test(m)).map((m) => m.index)
     for (const index of places) {
       const line = text.slice(0, index).split('\n').length
-      if (!ignored(lines, line, p.rule)) found.push({ file, line, rule: p.rule, message: p.message })
+      if (!ignored(lines, line, p.rule)) found.push({ file, line, rule: p.rule, message: p.message, ...(p.onlyNew && { text: lines[line - 1].trim() }) })
     }
   }
   return found.sort((a, b) => a.line - b.line)
@@ -51,17 +51,28 @@ function* walk(path) {
 
 const show = (f) => `${f.file}:${f.line}  ${f.rule}  ${f.message}`
 
+/** Findings that matter after this edit. Outdated names in lines nobody touched would only provoke a rebuild. */
+export const afterEdit = (found, added) => found.filter((f) => f.text === undefined || typeof added !== 'string' || added.includes(f.text))
+
+/** One line per rule, so that ten equal findings do not repeat the same sentence ten times. */
+export function grouped(found) {
+  return [...new Set(found.map((f) => f.rule))].map((rule) => {
+    const all = found.filter((f) => f.rule === rule)
+    const more = all.length > 10 ? ` and ${all.length - 10} more` : ''
+    return `${all[0].file}:${all.slice(0, 10).map((f) => f.line).join(', ')}${more}  ${all[0].rule}  ${all[0].message}`
+  })
+}
+
 function hook() {
-  let path
+  let input
   try {
-    path = JSON.parse(readFileSync(0, 'utf8')).tool_input?.file_path
+    input = JSON.parse(readFileSync(0, 'utf8')).tool_input
   } catch {
     return 0 // Never block work because the input was unexpected.
   }
-  const found = path ? checkFile(path) : []
+  const found = input?.file_path ? afterEdit(checkFile(input.file_path), input.new_string) : []
   if (!found.length) return 0
-  const more = found.length > 10 ? `\n… and ${found.length - 10} more` : ''
-  console.error(`Rulebook found:\n${found.slice(0, 10).map(show).join('\n')}${more}\nFix it, or if it is a justified exception, add on that line: rulebook-ignore <rule>: <reason>`)
+  console.error(`Rulebook found:\n${grouped(found).join('\n')}\nFix it, or if it is a justified exception, add on that line: rulebook-ignore <rule>: <reason>`)
   return 2
 }
 

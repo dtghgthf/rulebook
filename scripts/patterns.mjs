@@ -1,5 +1,5 @@
 // Patterns the checker looks for. Each one reports under a rule ID and carries examples that the tests run:
-// `bad` must be found, `good` must not. Keep precision high: a false alarm costs more trust than a miss.
+// `bad` must be found, `good` must not. `onlyNew`: after an edit, old lines around it are left in peace. Keep precision high: a false alarm costs more trust than a miss.
 
 const JS = /\.(?:[cm]?[jt]sx?|vue|svelte|astro)$/
 const PY = /\.py$/
@@ -321,6 +321,7 @@ export const PATTERNS = [
   },
   {
     rule: 'AND-MAT-03',
+    onlyNew: true,
     files: /\.kt$/,
     message: 'Deprecated since Material 3 1.5.0. Use ListItem(content = …) or MaterialTheme.motionScheme.',
     find: /\bheadlineContent\s*=|\bLocalMotionScheme\b/g,
@@ -345,6 +346,7 @@ export const PATTERNS = [
   },
   {
     rule: 'IOS-SW-09',
+    onlyNew: true,
     files: /\.swift$/,
     message: 'Outdated SwiftUI name, and the compiler stays silent. The table in skills/ios/references/swiftui.md lists the current one.',
     find: /\.(?:foregroundColor|cornerRadius|accentColor|tabItem|navigationBarHidden)\s*[({]|\bNavigationView\s*\{|\.navigationBar(?:Leading|Trailing)\b|\bUIScreen\.main\b/g,
@@ -377,6 +379,7 @@ export const PATTERNS = [
   },
   {
     rule: 'IOS-PRJ-04',
+    onlyNew: true,
     files: /\.swift$/,
     message: 'With "!" the message does not show the value. Compare with == false.',
     find: /#(?:expect|require)\(\s*![\w(]/g,

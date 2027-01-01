@@ -1,13 +1,13 @@
 # Roadmap
 
-Stand: 29.12.2026, Version 0.11.0
+Stand: 29.12.2026, Version 0.11.1
 
 | # | Schritt | Stand |
 |---|---|---|
 | 1 | Gerüst, Kern, Prüfskripte | fertig |
 | 2 | Security | fertig, Wirkung noch nicht gemessen |
 | 3 | Anti-Slop | fertig, Wirkung noch nicht gemessen |
-| 4 | Wirkung messen, Regeln nachschärfen oder streichen | zurückgestellt, bis mehr Kapitel stehen |
+| 4 | Wirkung messen, Regeln nachschärfen oder streichen | Testfälle für alle Kapitel da, Lauf für iOS, Android, Effizienz und Aussehen steht aus |
 | 5 | Web | fertig, Wirkung noch nicht gemessen |
 | 6 | UX/UI (vorgezogen) | fertig, Wirkung noch nicht gemessen |
 | 7 | Effizienz: Code, eigene KI-Funktionen, Arbeiten mit Claude Code | fertig, Wirkung noch nicht gemessen |

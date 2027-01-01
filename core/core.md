@@ -41,7 +41,7 @@ Load with the Skill tool when the task touches the topic. Each one points to det
 
 - `rulebook:security`: login, permissions, databases, API routes, user input, uploads, secrets, webhooks, personal data, mobile storage, LLM features.
 - `rulebook:ux`: before building or restructuring any view, form, flow, navigation, onboarding or settings, on every platform. Starts with the job of the view.
-- `rulebook:look`: every new or changed interface, on every platform: composition, colour, type, detail, native character. Together with ux.
+- `rulebook:look`: every new interface and every change people will notice, on every platform: composition, colour, type, detail, native character. Together with ux.
 - `rulebook:ios`: any Swift or Xcode work and every screen for iPhone, iPad or Mac. Human Interface Guidelines, Liquid Glass.
 - `rulebook:android`: any Kotlin, Compose or Gradle work and every Android screen. Material 3 Expressive.
 - `rulebook:web`: anything that runs in a browser: React, Next.js, Vite, TypeScript, CSS, speed, PWA, accessibility. Also before upgrades.
