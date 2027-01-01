@@ -15,6 +15,8 @@ Avoiding mistakes makes a screen correct, not beautiful. Looking good is a requi
 | Surfaces, panels, controls, illustrations, depth, anything on the web | [build.md](references/build.md) |
 | Arranging a view, too full or too empty, no focus | [composition.md](references/composition.md) |
 | Palette, dark mode, choosing typefaces, type as picture | [colour-type.md](references/colour-type.md) |
+| Lists, forms, settings | [everyday.md](references/everyday.md) |
+| Illustrations, icons, header pictures | [pictures.md](references/pictures.md) |
 | Last ten percent: corners, alignment, states, movement, haptics | [detail.md](references/detail.md) |
 | Any iOS, iPadOS, macOS or Android app | [native.md](references/native.md), always |
 

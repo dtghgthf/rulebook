@@ -49,6 +49,27 @@ Lighter steps made by lightness alone look flat. Let the hue drift to a neighbou
 /* Do */ --red-light: oklch(.77 .11 6)
 ```
 
+### LOOK-COL-08 · At night the colours trade places · SHOULD
+The dark version keeps the character when it uses the same hues in other roles instead of grey: by day a rose ground with deep green text, by night a deep green ground with rose text. Take the ground from the darkest tone of the set, the text from the lightest, and give controls and surfaces new values of their own. Compare both side by side: they should look like one place at two times of day.
+```css
+/* Don't */ --ground: light-dark(oklch(.925 .024 28), #121212)
+/* Do */ --ground: light-dark(oklch(.925 .024 28), oklch(.225 .036 168)); --ink: light-dark(oklch(.285 .05 165), oklch(.925 .024 30))
+```
+
+### LOOK-COL-09 · Pictures need a night too · MUST
+Drawings, icons and photos are checked against the dark ground one by one. What was dark on light gets lighter, white areas are softened so that they do not glow, shapes that would vanish get an edge. A photo with a white background is darkened a little. If the subject has a night of its own, show it: the patch of sun becomes moonlight.
+```css
+/* Don't */ .dark img { filter: invert(1) }
+/* Do */ --leaf: light-dark(oklch(.43 .085 158), oklch(.58 .09 158)); --pot-white: light-dark(oklch(.985 .008 40), oklch(.84 .022 35))
+```
+
+### LOOK-COL-10 · Follow the system, read in the light · MUST
+The appearance follows the system. On Apple no switch of its own in the app; on the web one is fine, with "Automatisch" first. Do not make dark the default because it looks more modern: in studies light mode was read better, the more so the smaller the text. So in the dark small text needs more: aim for a contrast of 7:1, and not the thinnest weights. Test both modes with the same views, also the empty one and the one with an error.
+```css
+/* Don't */ :root { color-scheme: dark } .hint { color: #6b7280; font-size: 13px; font-weight: 300 }
+/* Do */ :root { color-scheme: light dark } .hint { color: light-dark(oklch(.43 .042 165), oklch(.755 .028 40)); font-size: 16px }
+```
+
 ### LOOK-TYPE-01 · One typeface used boldly · MUST
 One family for everything, or a second one with character only for headings and large figures. Mixed typefaces make an app look careless. A small second voice is allowed when it has one job, like the tiny italic labels beside the huge grotesque on fromanother.love. Interest comes from extreme differences in size and weight, not from a further font: there the large words are five to thirteen times the small text (measured). No light weights for small text.
 ```css

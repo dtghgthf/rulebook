@@ -1,6 +1,6 @@
 # Roadmap
 
-Stand: 01.01.2027, Version 0.15.2
+Stand: 01.01.2027, Version 0.16.0
 
 | # | Schritt | Stand |
 |---|---|---|
@@ -11,7 +11,7 @@ Stand: 01.01.2027, Version 0.15.2
 | 5 | Web | fertig, Wirkung noch nicht gemessen |
 | 6 | UX/UI (vorgezogen) | fertig, Wirkung noch nicht gemessen |
 | 7 | Effizienz: Code, eigene KI-Funktionen, Arbeiten mit Claude Code | fertig, Wirkung noch nicht gemessen |
-| 8 | Aussehen (vorgezogen) | Farbe, Schrift und Idee nach Eriks Vorbildern, **in Arbeit**: Probe „Saite“ findet er schön, „Hub“ erst einmal gut genug, beide in [docs/proben](docs/proben). Abgeschlossen ist das Kapitel erst, wenn Erik es sagt |
+| 8 | Aussehen (vorgezogen) | Farbe, Schrift und Idee nach Eriks Vorbildern, **in Arbeit**: Probe „Saite“ findet er schön, „Hub“ erst einmal gut genug, beide in [docs/proben](docs/proben). Dritte Probe „Fensterbank“ zu Alltagsansichten, Zeichnungen, Icons und dunklem Modus wartet auf sein Urteil. Offen: Apple und Android, Test in einer neuen Session. Abgeschlossen ist das Kapitel erst, wenn Erik es sagt |
 | 9 | Android mit Material 3 Expressive, Aussehen und Haptik eingebaut | fertig, Wirkung noch nicht gemessen |
 | 10 | iOS mit den Human Interface Guidelines, Aussehen und Haptik eingebaut | fertig, Wirkung noch nicht gemessen |
 | 11 | Arbeitsweise | **als Nächstes**, wird gemeinsam ausgearbeitet, Notizen unten |
