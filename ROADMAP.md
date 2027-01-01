@@ -1,6 +1,6 @@
 # Roadmap
 
-Stand: 01.01.2027, Version 0.13.0
+Stand: 01.01.2027, Version 0.14.0
 
 | # | Schritt | Stand |
 |---|---|---|

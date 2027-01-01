@@ -1,7 +1,7 @@
 # Colour and type
 
 ### LOOK-COL-01 · One family and one opposite · MUST
-Most people like combinations of the same or a neighbouring hue with clear differences in lightness best. Build the palette from one hue: ground, surfaces, text and lines carry a trace of it. Add one contrasting colour for the most important thing. More hues only when the content brings them.
+Most people like combinations of the same or a neighbouring hue with clear differences in lightness best. Build the palette from one hue: ground, surfaces, text and lines carry a trace of it. Add one contrasting colour for the most important thing. More hues only when the content brings them, and then as a set, see LOOK-COL-05 to 07.
 ```css
 /* Don't */ --bg: #fff; --card: #f3f4f6; --a: #3b82f6; --b: #10b981; --c: #f59e0b
 /* Do */ --ground: oklch(.97 .012 200); --area: oklch(.92 .025 200); --ink: oklch(.28 .045 200); --signal: oklch(.62 .19 25)
@@ -26,6 +26,27 @@ Colour becomes interesting when it comes from the subject: the sky at that hour,
 ```text
 Don't: a decorative gradient because the page looks plain
 Do: the header takes the light of the arrival time: morning, noon, evening
+```
+
+### LOOK-COL-05 · Choose the set, not the single colour · MUST
+For the owner, colours that truly fit together make or break a design. So choose them together, from one source that can be named (an evening sky, clay raw and fired), and judge them in the real view at their real size, next to each other. Swatches in a row prove nothing. Never give each item its own strong colour: seven exercises with seven accents, each fine alone, looked like a box of crayons. For a new app show three or more sets in the same view and let him choose, then record the values with their roles.
+```text
+Don't: push-ups red, rowing blue, curls green, plank teal, each picked when its view was built
+Do: night blue, plum, coral, apricot, chosen as one sky and seen side by side
+```
+
+### LOOK-COL-06 · One light and one dark tone hold the set together · MUST
+Several coloured grounds belong together when type, button and highlight have the same tinted light tone on all of them. On fromanother.love it is one cream (#fffee2) on navy, blue, plum and red, and the same cream is the ground of the light sections. Light grounds share one dark tone in the same way. Coloured grounds between lightness .54 and .62 carry neither of the two at 4.5:1 (calculated in OKLCH at chroma .13): go below or above.
+```css
+/* Don't */ .red { background: oklch(.58 .165 26); color: #fff } .blue { color: #dbeafe }
+/* Do */ :root { --light: oklch(.97 .03 90); --dark: oklch(.22 .05 285) } .coral { background: oklch(.545 .165 26); color: var(--light) } .apricot { background: oklch(.8 .115 72); color: var(--dark) }
+```
+
+### LOOK-COL-07 · The hue moves with the lightness · SHOULD
+Lighter steps made by lightness alone look flat. Let the hue drift to a neighbour and the colourfulness fall towards the light end. Measured on fromanother.love: red 24 to pink 6, plum 357 to lilac 328, blue 264 to 228 at lightness .8. Twenty to forty degrees are usual, more only for light as a picture.
+```css
+/* Don't */ --red-light: oklch(.77 .17 24)
+/* Do */ --red-light: oklch(.77 .11 6)
 ```
 
 ### LOOK-TYPE-01 · One typeface used boldly · MUST

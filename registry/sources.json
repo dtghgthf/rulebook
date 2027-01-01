@@ -129,5 +129,6 @@
   "RAUNO-NOVELTY": {"title": "Rauno Freiberg, Novelty", "version": "2027-01-01", "url": "https://rauno.me/craft/novelty", "license": "", "read": "2027-01-01"},
   "RAUNO-DEPTH": {"title": "Rauno Freiberg, Designing Depth", "version": "2027-01-01", "url": "https://rauno.me/craft/depth", "license": "", "read": "2027-01-01"},
   "SITE-FROMANOTHER": {"title": "fromanother.love, start page, looked at in six positions", "version": "2027-01-01", "url": "https://www.fromanother.love/", "license": "", "read": "2027-01-01"},
-  "FROMANOTHER-CASE": {"title": "Awwwards, Designing for an identity that shapeshifts, by the studio itself", "version": "copy of 2026-12-31", "url": "https://www.awwwards.com/designing-for-an-identity-that-shapeshifts.html", "license": "", "read": "2027-01-01"}
+  "FROMANOTHER-CASE": {"title": "Awwwards, Designing for an identity that shapeshifts, by the studio itself", "version": "copy of 2026-12-31", "url": "https://www.awwwards.com/designing-for-an-identity-that-shapeshifts.html", "license": "", "read": "2027-01-01"},
+  "HUE-SHIFT": {"title": "Design Axioms, Color: Hue Shifting", "version": "copy of 2027-01-01, no version given", "url": "https://design-axioms.github.io/color/concepts/hue-shifting.html", "license": "", "read": "2027-01-01"}
 }

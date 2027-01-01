@@ -1,7 +1,7 @@
 {
   "name": "rulebook",
   "displayName": "Rulebook",
-  "version": "0.13.0",
+  "version": "0.14.0",
   "description": "Shared engineering rules for every project: a small always-on core, chapters loaded on demand, and automatic checks after each edit.",
   "author": { "name": "dtghgthf" },
   "repository": "https://github.com/dtghgthf/rulebook",
