@@ -1,17 +1,17 @@
 # Roadmap
 
-Stand: 29.12.2026, Version 0.11.2
+Stand: 01.01.2027, Version 0.12.0
 
 | # | Schritt | Stand |
 |---|---|---|
 | 1 | Gerüst, Kern, Prüfskripte | fertig |
 | 2 | Security | fertig, Wirkung noch nicht gemessen |
 | 3 | Anti-Slop | fertig, Wirkung noch nicht gemessen |
-| 4 | Wirkung messen, Regeln nachschärfen oder streichen | Testfälle für alle Kapitel da, Lauf für iOS, Android, Effizienz und Aussehen steht aus |
+| 4 | Wirkung messen, Regeln nachschärfen oder streichen | zweiter Lauf am 01.01.2027 ausgewertet, siehe unten |
 | 5 | Web | fertig, Wirkung noch nicht gemessen |
 | 6 | UX/UI (vorgezogen) | fertig, Wirkung noch nicht gemessen |
 | 7 | Effizienz: Code, eigene KI-Funktionen, Arbeiten mit Claude Code | fertig, Wirkung noch nicht gemessen |
-| 8 | Aussehen (vorgezogen) | fertig, Wirkung noch nicht gemessen |
+| 8 | Aussehen (vorgezogen) | nach Eriks Vorbildern neu gebaut, **wartet auf eine echte Ansicht, die er schön findet** |
 | 9 | Android mit Material 3 Expressive, Aussehen und Haptik eingebaut | fertig, Wirkung noch nicht gemessen |
 | 10 | iOS mit den Human Interface Guidelines, Aussehen und Haptik eingebaut | fertig, Wirkung noch nicht gemessen |
 | 11 | Arbeitsweise | **als Nächstes**, wird gemeinsam ausgearbeitet, Notizen unten |
@@ -33,6 +33,17 @@ UX/UI, ein Lauf am 28.12.2026 mit Version 0.6.1, Aufgabe „Halt als Familie bew
 - Kosten 0,74 $ statt 0,49 $
 
 Knappe Aufgaben zeigen also mehr als genau beschriebene.
+
+iOS, Android, Aussehen und Effizienz, ein Lauf am 01.01.2027 mit Version 0.11.1, von Hand nachgeprüft:
+
+| Aufgabe | mit Regeln | ohne | Unterschied |
+|---|---|---|---|
+| iOS, Besuche | 7 von 7 | 5 von 7 | Haptik, Rückfrage vor dem Verwerfen |
+| Android, Besuche | 8 von 8 | 7 von 8 | Haptik |
+| Startansicht Schwimmen | 6 von 6 | 5 von 6 | dunkle Ansicht |
+| langsamer Export | 5 von 5 | 5 von 5 | keiner |
+
+Kosten mit Regeln zwei- bis dreimal so hoch, beim Export 1,5-mal. Alle Kriterien erfüllt und trotzdem nicht schön: Erik hat das Schwimm-Ergebnis abgelehnt. Kriterien messen Schönheit nicht, darüber entscheidet er. Daraus entstand das neue Kapitel Aussehen mit der Idee am Anfang.
 
 Zum ersten Lauf: Die Aufgaben sind zu leicht und zu genau beschrieben, um den Nutzen der Regeln zu zeigen. Ein Durchgang ist außerdem zu wenig, deshalb steht `effect` überall noch auf `untested`. Nächster Schritt: schwerere Aufgaben, so knapp formuliert wie im Alltag und mit vorhandenem Code. Danach kürzen, was nichts bringt.
 

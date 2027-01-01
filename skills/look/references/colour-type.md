@@ -8,14 +8,14 @@ Most people like combinations of the same or a neighbouring hue with clear diffe
 ```
 
 ### LOOK-COL-02 · Moderate, but real colour · SHOULD
-Little to medium colourfulness is rated best in general; medium to strong where an app should feel lively. Clear colours are preferred to muddy ones. So: large calm areas and a few saturated spots, or one large saturated area with little on it. Not everything greyish.
+Little to medium colourfulness is rated best in general; medium to strong where an app should feel lively. Clear colours are preferred to muddy ones. So: large calm areas and a few pure spots with a meaning, or one large saturated area with little on it. Pastel everywhere is neither.
 ```text
 Don't: five pastel badges in every row
-Do: one area in full petrol with the arrival time, the rest neutral
+Do: neutral rows, and one pure spot on the charger that is free now
 ```
 
 ### LOOK-COL-03 · Dark is its own picture · MUST
-Not inverted. Ground dark but tinted, higher levels lighter instead of shadowed, accents a little lighter and less saturated, large areas of full colour darker. Look at both versions next to each other.
+Not inverted. Ground dark but tinted, higher levels lighter instead of shadowed, accents a little lighter and less saturated, large areas of full colour darker. The steps between levels stay small, see LOOK-BUILD-04. Look at both versions next to each other.
 ```css
 /* Don't */ .dark { --ground: #000; --ink: #fff; --signal: oklch(.62 .19 25) }
 /* Do */ .dark { --ground: oklch(.19 .02 200); --area: oklch(.25 .025 200); --ink: oklch(.93 .01 200); --signal: oklch(.72 .15 25) }

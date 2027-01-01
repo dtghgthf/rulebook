@@ -115,5 +115,17 @@
   "SWIFTDATA-DOC": {"title": "Apple, Preserving your app's model data across launches, with SchemaMigrationPlan and VersionedSchema", "version": "copy of 2026-12-21", "url": "https://developer.apple.com/documentation/swiftdata/preserving-your-apps-model-data-across-launches", "license": "", "read": "2026-12-29"},
   "SWIFT6-ADOPT": {"title": "Apple, Adopting strict concurrency in Swift 6 apps", "version": "copy of 2026-12-21", "url": "https://developer.apple.com/documentation/swift/adoptingswift6", "license": "", "read": "2026-12-29"},
   "XCODE-ISOLATION": {"title": "Default actor isolation of new Xcode projects, several articles and Apple's forum, seen as search extract", "version": "2026-12-29", "url": "https://www.donnywals.com/setting-default-actor-isolation-in-xcode-26/", "license": "", "read": "2026-12-29"},
-  "APPLE-INTENTS": {"title": "Apple, IntentModes", "version": "copy of 2026-12-20", "url": "https://developer.apple.com/documentation/appintents/intentmodes", "license": "", "read": "2026-12-29"}
+  "APPLE-INTENTS": {"title": "Apple, IntentModes", "version": "copy of 2026-12-20", "url": "https://developer.apple.com/documentation/appintents/intentmodes", "license": "", "read": "2026-12-29"},
+  "RAMS": {"title": "Dieter Rams, Ten principles for good design, at Vitsoe", "version": "2027-01-01", "url": "https://www.vitsoe.com/us/about/good-design", "license": "", "read": "2027-01-01"},
+  "TE-SFMOMA": {"title": "SFMOMA, interview with Jesper Kouthoofd, Teenage Engineering", "version": "copy of 2027-01-01", "url": "https://www.sfmoma.org/read/stay-curious-stay-naive-an-interview-with-teenage-engineering-jesper-kouthoofd/", "license": "", "read": "2027-01-01"},
+  "TE-THOUGHT": {"title": "Thought Economics, conversation with Jesper Kouthoofd", "version": "2027-01-01", "url": "https://thoughteconomics.com/jesper-kouthoofd/", "license": "", "read": "2027-01-01"},
+  "SITE-TE": {"title": "Teenage Engineering, OP-1 field, looked at and measured from screenshots", "version": "2027-01-01", "url": "https://teenage.engineering/products/op-1", "license": "", "read": "2027-01-01"},
+  "SITE-ABLETON": {"title": "Ableton, Learning Synths playground, looked at and measured from screenshots", "version": "2027-01-01", "url": "https://learningsynths.ableton.com/en/playground", "license": "", "read": "2027-01-01"},
+  "SITE-LINEAR": {"title": "Linear, start page and blog, looked at and measured from screenshots", "version": "2027-01-01", "url": "https://linear.app/", "license": "", "read": "2027-01-01"},
+  "SITE-RAYCAST": {"title": "Raycast, start page and developer page, looked at and measured from screenshots", "version": "2027-01-01", "url": "https://www.raycast.com/", "license": "", "read": "2027-01-01"},
+  "SITE-PAPER": {"title": "Paper, start page, looked at", "version": "2027-01-01", "url": "https://paper.design/", "license": "", "read": "2027-01-01"},
+  "LINEAR-UI": {"title": "Linear, How we redesigned the Linear UI, part 2", "version": "copy of 2027-01-01", "url": "https://linear.app/now/how-we-redesigned-the-linear-ui", "license": "", "read": "2027-01-01"},
+  "LINEAR-REFRESH": {"title": "Linear, Behind the latest design refresh", "version": "2027-01-01", "url": "https://linear.app/now/behind-the-latest-design-refresh", "license": "", "read": "2027-01-01"},
+  "RAUNO-NOVELTY": {"title": "Rauno Freiberg, Novelty", "version": "2027-01-01", "url": "https://rauno.me/craft/novelty", "license": "", "read": "2027-01-01"},
+  "RAUNO-DEPTH": {"title": "Rauno Freiberg, Designing Depth", "version": "2027-01-01", "url": "https://rauno.me/craft/depth", "license": "", "read": "2027-01-01"}
 }

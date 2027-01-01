@@ -43,6 +43,7 @@ These are what models reach for once purple is forbidden. Each is legitimate if 
 Don't: a parcel tracker in cream and terracotta, "because it feels warm"
 Do: a parcel tracker in the brown and white of its own packaging tape
 ```
+Linear and Raycast, which the owner likes, are near-black with hairlines and small labels. What carries them is a thought and its drawings. Copying the surface without one gives exactly this list.
 
 ### SLOP-DESIGN-06 · Show what matters more · MUST
 Equal boxes claim that everything is equally important. Rank the content, give the first item more room and a different form. Order sections by what this person needs to decide, not hero, logos, features, steps, reviews, prices, questions.

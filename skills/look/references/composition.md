@@ -52,3 +52,10 @@ The first start, one entry, three hundred entries. Beauty that needs twelve perf
 Don't: a grey icon and "Keine Einträge"
 Do: the route already drawn, with the line "Hier erscheint dein erster Halt" and one button
 ```
+
+### LOOK-COMP-08 · A grid needs a break · SHOULD
+Order comes from a grid, interest from the places where it changes. After two or three equal parts, one gets another size, an empty field, a picture to the edge or only a sentence. A page that is nothing but tiles looks like a template, even with beautiful tiles.
+```css
+/* Don't */ .page { grid-template-columns: repeat(3, 1fr) } /* twelve equal tiles */
+/* Do */ .page { grid-template-columns: repeat(3, 1fr) } .main { grid-column: 1 / -1 } .drawing { grid-column: span 2 }
+```
