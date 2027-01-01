@@ -1,6 +1,6 @@
 # Built like a good device
 
-The owner's models are objects: Dieter Rams at Braun, Teenage Engineering, Ableton. Take over their order, not their material. Nothing is made to look like metal, a knob or a screw: Ableton's interfaces are completely flat and still feel like an instrument. Values marked "measured" come from screenshots of the sites named, January 2027.
+The owner's models are objects: Dieter Rams at Braun, Teenage Engineering, Ableton. Take over their order, not their material. Nothing is made to look like metal, a knob or a screw: Ableton's interfaces are completely flat and still feel like an instrument. On Apple and Android the system's components, surfaces and spacing come first (LOOK-02): there these rules apply only to what the system has no component for, such as an own chart or drawing. Values marked "measured" come from screenshots of the sites named, January 2027.
 
 ### LOOK-BUILD-01 · One module · SHOULD
 Controls and areas are multiples of one unit with the same narrow gap, and fill their row without leftovers. On the OP-1 a button is 1 × 1, a white key 1 × 2, loudspeaker and knobs 2 × 2. That makes a dense surface calm. It applies to panels, tiles, key pads and players, not to running text or system lists.

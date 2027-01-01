@@ -23,7 +23,7 @@ The job of the view and its structure come first: `rulebook:ux`.
 ## Always
 
 - **LOOK-01** **Beauty is part of done.** Works, readable, beautiful: all three. A view that is merely tidy is not finished.
-- **LOOK-02** **Native first.** On Apple and Android the platform's components, navigation, type and movement are the base unless the user says otherwise for this project. Character comes from content, colour, type, one own element and care.
+- **LOOK-02** **Native first.** On Apple and Android the platform's components, navigation, type and movement are the base unless the user says otherwise for this project. This outranks every other rule in this chapter: where an idea, a module, a surface or a reference conflicts with the platform, the platform wins. Character comes from content, colour, type, one own element and care.
 - **LOOK-03** **Name the idea and the feeling.** Two sentences before designing: the one thought that only this app can have, and what somebody should feel here. "The list of stops is a ruler, true to scale. Calm before a long drive." Without the first sentence, do not start.
 - **LOOK-04** **Simple is exact, not empty.** Remove what does nothing, and put the saved effort into what remains: exact steps, a good drawing, a real picture, a control that reacts. Quiet with one surprise is the goal. Bare text in default boxes is missing design, and effects do not repair it.
 - **LOOK-05** **One or two great moments.** Put the most effort where the app fulfils its promise. Everything around it stays quiet, so that this moment counts.
