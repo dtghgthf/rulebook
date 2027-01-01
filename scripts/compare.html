@@ -186,7 +186,7 @@ $('#big').onclose = () => $('#big .view').replaceChildren()
 
 function verdict(g) {
   if (!g) return el('td', { className: 'quiet', textContent: 'entfällt' })
-  return el('td', { className: g.passed ? 'yes' : 'no', textContent: g.passed ? '✓ erfüllt' : '✗ verfehlt', title: g.why })
+  return el('td', { className: g.passed ? 'yes' : 'no', title: g.why }, g.passed ? '✓ erfüllt' : '✗ verfehlt', g.byHand ? el('small', { textContent: ` ${g.why}` }) : '')
 }
 const tableOf = (rows) => el('table', {},
   el('thead', {}, el('tr', {}, ...['Kriterium', 'Mit', 'Ohne'].map((t) => el('th', { scope: 'col', textContent: t })))),

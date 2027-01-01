@@ -3,7 +3,7 @@ import { readdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { test } from 'node:test'
 import { fileURLToPath } from 'node:url'
-import { CASES, CRITERIA, page, reduce } from '../scripts/compare.mjs'
+import { correct, CASES, CRITERIA, page, reduce } from '../scripts/compare.mjs'
 
 const grader = (name, passed, evidence) => ({ name, passed, scored: true, explanation: '', evidence })
 const run = (...graders) => ({ score: 1, error: null, durationSeconds: 1, graders })
@@ -29,4 +29,12 @@ test('takes the answer from the judge, copes with a missing arm', () => {
 
 test('an answer cannot break out of the page', () => {
   assert.equal(page(result()).match(/<\/script>/g).length, 1)
+})
+
+test('corrections by hand change verdict and score, a typo is reported', () => {
+  const fix = { 'bike-repair-page/with/nothing-invented': { passed: false, why: 'Öffnungszeiten erfunden' } }
+  const [c] = reduce(correct(result(), fix)).cases
+  assert.equal(c.score, 0.5)
+  assert.match(c.with[0].graders['nothing-invented'].why, /^Von Hand geprüft: Öffnungszeiten/)
+  assert.throws(() => correct(result(), { 'bike-repair-page/with/typo': fix }), /unbekannt/)
 })

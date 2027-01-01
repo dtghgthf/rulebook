@@ -3,6 +3,7 @@
 // web pages and components running, texts laid out, code on request.
 //   node scripts/compare.mjs [results folder or aggregate-result.json] [--open]
 // Without a path it takes the newest run below ./evals/results.
+// Judges err. Corrections go into von-hand.json next to the result: { "case/with/criterion": { "passed": true, "why": "…" } }
 import { spawn } from 'node:child_process'
 import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
@@ -149,6 +150,30 @@ const PREVIEWS = {
 /** The answer is stored only as the evidence of a judge. Regex graders do not keep it. */
 const answerOf = (run) => run.graders.map((g) => g.evidence).filter((e) => typeof e === 'string').sort((a, b) => b.length - a.length)[0] ?? null
 
+/** Applies corrections made by hand and recalculates the scores. An unknown key is a typo, so it throws. */
+export function correct(result, byHand = {}) {
+  const open = new Set(Object.keys(byHand))
+  const cases = result.cases.map((c) => {
+    const arms = Object.fromEntries(Object.entries(c.arms).map(([arm, runs]) => [arm, runs.map((r) => {
+      const graders = r.graders.map((g) => {
+        const key = `${c.name}/${arm}/${g.name}`
+        const fix = byHand[key]
+        open.delete(key)
+        return fix ? { ...g, passed: fix.passed, explanation: `Von Hand geprüft: ${fix.why}`, byHand: true } : g
+      })
+      if (!graders.some((g) => g.byHand)) return r
+      const scored = graders.filter((g) => g.scored !== false)
+      const weight = (list) => list.reduce((sum, g) => sum + (g.weight ?? 1), 0)
+      return { ...r, graders, score: weight(scored.filter((g) => g.passed)) / weight(scored) }
+    })]))
+    const mean = (runs) => (runs?.length ? runs.reduce((sum, r) => sum + r.score, 0) / runs.length : null)
+    const touched = Object.values(arms).flat().some((r) => r.graders.some((g) => g.byHand))
+    return touched ? { ...c, arms, aggregates: { ...c.aggregates, score: mean(arms.with), scoreWithout: mean(arms.without) } } : c
+  })
+  if (open.size) throw new Error(`von-hand.json: unbekannt ${[...open].join(', ')}`)
+  return { ...result, cases }
+}
+
 export function reduce(result) {
   const arm = (runs = []) => runs.map((r) => ({
     score: r.score,
@@ -156,7 +181,7 @@ export function reduce(result) {
     seconds: r.durationSeconds ?? 0,
     cost: r.costUsd ?? 0,
     answer: answerOf(r),
-    graders: Object.fromEntries(r.graders.map((g) => [g.name, { passed: g.passed, scored: g.scored !== false, why: g.explanation ?? '' }])),
+    graders: Object.fromEntries(r.graders.map((g) => [g.name, { passed: g.passed, scored: g.scored !== false, why: g.explanation ?? '', ...(g.byHand && { byHand: true }) }])),
   }))
   return {
     version: result.suite?.plugins?.[0]?.version ?? '',
@@ -200,7 +225,9 @@ function cli(args) {
     return 1
   }
   const out = join(dirname(path), 'vergleich.html')
-  writeFileSync(out, page(JSON.parse(readFileSync(path, 'utf8'))))
+  const hand = join(dirname(path), 'von-hand.json')
+  const byHand = existsSync(hand) ? JSON.parse(readFileSync(hand, 'utf8')) : {}
+  writeFileSync(out, page(correct(JSON.parse(readFileSync(path, 'utf8')), byHand)))
   console.log(out)
   if (args.includes('--open')) {
     const [cmd, ...rest] = { darwin: ['open'], win32: ['cmd', '/c', 'start', ''] }[process.platform] ?? ['xdg-open']
